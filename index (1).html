@@ -1,0 +1,3890 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบบริหารและวิเคราะห์แผนกลยุทธ์สถานศึกษา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --primary: #1e40af;
+      --primary-hover: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --slate-dark: #0f172a;
+      --slate-mid: #1e293b;
+      --s-ink: #166534;
+      --s-bg: #f0fdf4;
+      --s-border: #bbf7d0;
+      --w-ink: #9a3412;
+      --w-bg: #fff7ed;
+      --w-border: #fed7aa;
+      --o-ink: #1d4ed8;
+      --o-bg: #eff6ff;
+      --o-border: #bfdbfe;
+      --t-ink: #9f1239;
+      --t-bg: #fff1f2;
+      --t-border: #fecdd3;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #15803d;
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-xl: 0 20px 36px rgba(15, 23, 42, 0.18);
+      --font: "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== TOP APPLICATION SHELL ==================== */
+    .topbar {
+      background: var(--slate-dark);
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .topbar-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--slate-mid);
+      border: 1px solid #334155;
+      font-size: 13px;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .status-led.ready {
+      background: #22c55e;
+    }
+
+    /* Subbar Step Navigation */
+    .step-nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .step-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .step-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 13px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-btn.hidden-tab {
+      display: none;
+    }
+
+    .tab-btn.revealed-tab {
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-code {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-btn.active .step-code {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* ==================== MAIN WORKSPACE ==================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Info Strip */
+    .guideline-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Input Workspace Layout */
+    .input-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 992px) {
+      .input-workspace {
+        grid-template-columns: 276px 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Sticky Section Sidebar */
+    .section-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+      position: sticky;
+      top: 68px;
+    }
+
+    .sidebar-heading {
+      margin: 0 0 10px;
+      padding: 0 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .cat-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cat-nav-btn {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: 13.5px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .cat-nav-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--primary);
+    }
+
+    .cat-nav-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-badge.req-pending {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .nav-badge.done {
+      background: var(--s-bg);
+      color: var(--s-ink);
+    }
+
+    /* Cards & Form Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .form-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+      .field.span-2-md { grid-column: span 2; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.span-full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 13.8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .req-star {
+      color: var(--danger);
+      font-weight: 700;
+      margin-left: 3px;
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .field-hint {
+      font-size: 12.2px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      font: inherit;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="number"] {
+      font-variant-numeric: tabular-nums;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #94a3b8;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    input[aria-invalid="true"],
+    select[aria-invalid="true"],
+    textarea[aria-invalid="true"] {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .error-msg {
+      font-size: 12.5px;
+      color: var(--danger);
+      font-weight: 500;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .validation-banner {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger);
+      color: #991b1b;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .validation-banner.visible {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn:active {
+      transform: translateY(0.5px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(30, 64, 175, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-lg {
+      padding: 11px 24px;
+      font-size: 15px;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border-color: #94a3b8;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .btn-copied {
+      background: var(--s-bg) !important;
+      color: var(--s-ink) !important;
+      border-color: var(--s-border) !important;
+    }
+
+    .submit-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==================== ANALYSIS PROGRESS MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .progress-modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 26px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--border);
+    }
+
+    .progress-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .progress-pct-badge {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-stage-label {
+      margin: 0 0 12px;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+      min-height: 22px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.22s ease;
+    }
+
+    .stage-checklist {
+      list-style: none;
+      padding: 12px 14px;
+      margin: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.2px;
+    }
+
+    .stage-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .stage-item.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .stage-item.done {
+      color: var(--s-ink);
+    }
+
+    .stage-bullet {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .stage-item.done .stage-bullet {
+      background: var(--s-ink);
+      border-color: var(--s-ink);
+      color: #ffffff;
+    }
+
+    /* ==================== TAB 2: SPIDER / MIND MAP DIAGRAM ==================== */
+    .diagram-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 1040px) {
+      .diagram-layout {
+        grid-template-columns: 1fr 360px;
+        align-items: start;
+      }
+    }
+
+    .diagram-canvas-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .diagram-toolbar {
+      padding: 10px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .diagram-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .svg-viewport {
+      width: 100%;
+      height: 620px;
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow: hidden;
+      cursor: grab;
+      position: relative;
+      touch-action: none;
+    }
+
+    .svg-viewport:active {
+      cursor: grabbing;
+    }
+
+    .mindmap-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .web-ring {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-dasharray: 3 5;
+      stroke-width: 1.2;
+    }
+
+    .web-spoke {
+      stroke: #94a3b8;
+      stroke-width: 1.5;
+      transition: stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease;
+    }
+
+    .web-crosslink {
+      fill: none;
+      stroke: #cbd5e1;
+      stroke-dasharray: 4 4;
+      stroke-width: 1.2;
+      opacity: 0.7;
+      transition: stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease;
+    }
+
+    .web-spoke.highlighted,
+    .web-crosslink.highlighted {
+      stroke: var(--primary);
+      stroke-width: 2.8;
+      stroke-dasharray: none;
+      opacity: 1;
+    }
+
+    .web-spoke.dimmed,
+    .web-crosslink.dimmed {
+      opacity: 0.15;
+    }
+
+    .mm-node {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+
+    .mm-node.dimmed {
+      opacity: 0.32;
+    }
+
+    .mm-node rect,
+    .mm-node circle {
+      transition: stroke-width 0.15s ease, filter 0.15s ease;
+    }
+
+    .mm-node:hover rect,
+    .mm-node:hover circle,
+    .mm-node.selected rect,
+    .mm-node.selected circle {
+      stroke-width: 2.8px;
+      filter: drop-shadow(0 3px 8px rgba(30, 64, 175, 0.2));
+    }
+
+    .node-inspector {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+      position: sticky;
+      top: 68px;
+    }
+
+    .inspector-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .inspector-title {
+      margin: 0 0 12px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .inspector-block {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .inspector-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .inspector-block h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .inspector-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+    }
+
+    .inspector-list li {
+      margin-bottom: 4px;
+    }
+
+    .connected-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .conn-pill {
+      font: inherit;
+      font-size: 12.2px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .conn-pill:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* ==================== TAB 3: REPORT SUMMARY & PDF EXPORT ==================== */
+    .report-toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .report-toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pdf-sandbox-note {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    .pdf-sandbox-note.visible {
+      display: block;
+    }
+
+    /* Print-Only Formal Header */
+    .print-only-cover {
+      display: none;
+    }
+
+    /* Executive Metrics Grid */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .kpi-tile-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-tile-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+
+    .kpi-tile-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .why-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SWOT & TOWS Grids */
+    .swot-grid,
+    .tows-grid,
+    .identity-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .swot-grid,
+      .tows-grid,
+      .identity-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .quad-box {
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .quad-s { background: var(--s-bg); border-color: var(--s-border); }
+    .quad-w { background: var(--w-bg); border-color: var(--w-border); }
+    .quad-o { background: var(--o-bg); border-color: var(--o-border); }
+    .quad-t { background: var(--t-bg); border-color: var(--t-border); }
+
+    .quad-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .quad-s .quad-title { color: var(--s-ink); }
+    .quad-w .quad-title { color: var(--w-ink); }
+    .quad-o .quad-title { color: var(--o-ink); }
+    .quad-t .quad-title { color: var(--t-ink); }
+
+    .quad-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+    }
+
+    .quad-list li {
+      margin-bottom: 6px;
+    }
+
+    .positioning-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .positioning-layout {
+        grid-template-columns: 290px 1fr;
+      }
+    }
+
+    .direction-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .direction-card h4 {
+      margin: 0 0 6px;
+      font-size: 13.8px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .direction-card p {
+      margin: 0;
+      font-size: 14.2px;
+      color: var(--ink);
+    }
+
+    .vision-banner {
+      background: var(--slate-dark);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .vision-banner h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #93c5fd;
+    }
+
+    .vision-banner p {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      color: var(--muted);
+    }
+
+    /* ==================== PRINT / SAVE-AS-PDF STYLESHEET ==================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar,
+      .step-nav-bar,
+      #panelInput,
+      #panelDiagram,
+      .report-toolbar-card,
+      .copy-sec-btn,
+      #analysisModal {
+        display: none !important;
+      }
+
+      .main-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #panelSummary {
+        display: block !important;
+      }
+
+      #summaryContent {
+        display: block !important;
+      }
+
+      .print-only-cover {
+        display: block !important;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+
+      .print-only-cover h1 {
+        margin: 0 0 4px;
+        font-size: 16pt;
+        color: #0f172a;
+      }
+
+      .print-only-cover p {
+        margin: 0;
+        font-size: 10.5pt;
+        color: #334155;
+      }
+
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 14px 16px !important;
+        margin-bottom: 14px !important;
+        break-inside: avoid;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+      }
+
+      .kpi-tile {
+        padding: 10px 12px !important;
+        box-shadow: none !important;
+      }
+
+      .swot-grid,
+      .tows-grid,
+      .identity-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .quad-box,
+      .direction-card,
+      table,
+      tr {
+        break-inside: avoid;
+      }
+
+      th, td {
+        padding: 7px 9px !important;
+        font-size: 10pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Application Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ระบบบริหารและวิเคราะห์แผนกลยุทธ์สถานศึกษา</h1>
+          <p class="brand-sub">กรอบการวางแผนเชิงประจักษ์ PRIMO-F · STEP · IFE/EFE · TOWS Matrix · BSC · RBM · Hybrid KPI/OKRs</p>
+        </div>
+      </div>
+
+      <div class="topbar-status" id="topbarReqCounter" aria-live="polite">
+        <span class="status-led" id="topbarLed"></span>
+        <span id="topbarStatusText">ข้อมูลจำเป็น: 0 / 8 รายการ</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Step Navigation Bar -->
+  <nav class="step-nav-bar" aria-label="ขั้นตอนการใช้งานระบบ">
+    <div class="step-nav-inner" role="tablist">
+      <button type="button" role="tab" id="tabBtnInput" class="tab-btn active" aria-selected="true" aria-controls="panelInput">
+        <span class="step-code">01</span>
+        <span>บันทึกข้อมูลตั้งต้น</span>
+      </button>
+      <button type="button" role="tab" id="tabBtnDiagram" class="tab-btn hidden-tab" aria-selected="false" aria-controls="panelDiagram">
+        <span class="step-code">02</span>
+        <span>ผังโครงข่ายการวิเคราะห์ (Mind Map)</span>
+      </button>
+      <button type="button" role="tab" id="tabBtnSummary" class="tab-btn hidden-tab" aria-selected="false" aria-controls="panelSummary">
+        <span class="step-code">03</span>
+        <span>เอกสารสรุปแผนกลยุทธ์ &amp; ดาวน์โหลด PDF</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- ==================== TAB 1: DATA INPUT ==================== -->
+    <section id="panelInput" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnInput">
+
+      <div class="guideline-bar">
+        <div>
+          <strong>คำแนะนำการกรอกข้อมูล:</strong> ช่องที่มีเครื่องหมายดอกจันสีแดง (<span class="req-star">*</span>) คือข้อมูลจำเป็นขั้นต่ำ (รวม 8 ช่อง) ที่ต้องใช้คำนวณแผนกลยุทธ์ ส่วนช่องอื่นเป็นข้อมูลเสริมสามารถเว้นว่างได้หากยังไม่มีข้อมูล
+        </div>
+      </div>
+
+      <div id="validationBanner" class="validation-banner" role="alert"></div>
+
+      <div class="input-workspace">
+        <!-- Sticky Category Navigator -->
+        <aside class="section-sidebar" aria-label="สารบัญหมวดข้อมูล">
+          <h2 class="sidebar-heading">หมวดข้อมูลตั้งต้น (7 หมวด)</h2>
+          <ul class="cat-nav-list">
+            <li>
+              <button type="button" class="cat-nav-btn" data-scroll="sec-cat7" id="navCat7">
+                <span>1. ข้อมูลพื้นฐานและตัวตน</span>
+                <span class="nav-badge req-pending" id="badgeCat7">จำเป็น *</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cat-nav-btn" data-scroll="sec-cat1" id="navCat1">
+                <span>2. ผลลัพธ์ผู้เรียน (3 ปี)</span>
+                <span class="nav-badge req-pending" id="badgeCat1">จำเป็น *</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cat-nav-btn" data-scroll="sec-cat2" id="navCat2">
+                <span>3. ครูและการจัดการเรียนรู้</span>
+                <span class="nav-badge req-pending" id="badgeCat2">จำเป็น *</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cat-nav-btn" data-scroll="sec-cat3" id="navCat3">
+                <span>4. อาคารและระบบดิจิทัล</span>
+                <span class="nav-badge" id="badgeCat3">เสริม</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cat-nav-btn" data-scroll="sec-cat4" id="navCat4">
+                <span>5. การเงินและงบพัฒนา</span>
+                <span class="nav-badge req-pending" id="badgeCat4">จำเป็น *</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cat-nav-btn" data-scroll="sec-cat5" id="navCat5">
+                <span>6. ผล SAR / สมศ. / นโยบาย</span>
+                <span class="nav-badge" id="badgeCat5">เสริม</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cat-nav-btn" data-scroll="sec-cat6" id="navCat6">
+                <span>7. ปัจจัยภายนอก &amp; ชุมชน</span>
+                <span class="nav-badge req-pending" id="badgeCat6">จำเป็น *</span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Form Content -->
+        <form id="strategicInputForm" novalidate>
+
+          <!-- Category 1: Basic Info, Identity & Plan Horizon -->
+          <div class="card" id="sec-cat7">
+            <div class="section-header">
+              <div>
+                <span class="section-num-tag">หมวดที่ 1</span>
+                <h2 class="section-title">ข้อมูลพื้นฐานสถานศึกษา กรอบระยะเวลาแผน และตัวตนองค์กร</h2>
+                <p class="section-desc">ระบุชื่อสถานศึกษา ระดับชั้น และจำนวนนักเรียนเพื่อวิเคราะห์ขนาดองค์กร ส่วนเอกลักษณ์/อัตลักษณ์/วิสัยทัศน์เดิมกรอกเพิ่มเติมได้ตามที่มี</p>
+              </div>
+            </div>
+
+            <div class="form-grid cols-2" style="margin-bottom:16px;">
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="schoolName">ชื่อสถานศึกษา<span class="req-star">*</span></label>
+                </div>
+                <input type="text" id="schoolName" required placeholder="เช่น โรงเรียน...">
+                <span class="error-msg" id="err-schoolName">กรุณาระบุชื่อสถานศึกษา</span>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="schoolLevel">ระดับการศึกษาที่เปิดสอน<span class="req-star">*</span></label>
+                </div>
+                <select id="schoolLevel" required>
+                  <option value="">-- เลือกระดับการศึกษา --</option>
+                  <option value="ปฐมวัย - ประถมศึกษา">ปฐมวัย – ประถมศึกษา</option>
+                  <option value="ประถมศึกษา - มัธยมศึกษาตอนต้น (ขยายโอกาส)">ประถมศึกษา – มัธยมศึกษาตอนต้น (ขยายโอกาส)</option>
+                  <option value="มัธยมศึกษา (ม.1 - ม.6)">มัธยมศึกษา (ม.1 – ม.6)</option>
+                  <option value="ปฐมวัย - มัธยมศึกษาตอนปลาย">ปฐมวัย – มัธยมศึกษาตอนปลาย</option>
+                  <option value="อาชีวศึกษา / เฉพาะทาง">อาชีวศึกษา / เฉพาะทาง</option>
+                </select>
+                <span class="error-msg" id="err-schoolLevel">กรุณาเลือกระดับการศึกษาที่เปิดสอน</span>
+              </div>
+            </div>
+
+            <div class="form-grid cols-3" style="margin-bottom:16px;">
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="studentCount">จำนวนนักเรียนทั้งหมด (คน)<span class="req-star">*</span></label>
+                </div>
+                <input type="number" id="studentCount" min="1" required placeholder="เช่น 450">
+                <span class="error-msg" id="err-studentCount">กรุณาระบุจำนวนนักเรียน (มากกว่า 0)</span>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="planHorizon">กรอบระยะเวลาของแผนกลยุทธ์</label>
+                </div>
+                <select id="planHorizon">
+                  <option value="3">แผนพัฒนาคุณภาพระยะ 3 ปี</option>
+                  <option value="4">แผนพัฒนาคุณภาพระยะ 4 ปี</option>
+                  <option value="5">แผนพัฒนาคุณภาพระยะ 5 ปี</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="philosophy">ปรัชญา / คำขวัญ</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="text" id="philosophy" placeholder="ปณิธานหรือคำขวัญของโรงเรียน">
+              </div>
+            </div>
+
+            <div class="form-grid cols-3">
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="schoolUniqueness">เอกลักษณ์ของสถานศึกษา</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="text" id="schoolUniqueness" placeholder="จุดเด่นของโรงเรียนที่เป็นที่ยอมรับ">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="studentIdentity">อัตลักษณ์ของผู้เรียน</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="text" id="studentIdentity" placeholder="คุณลักษณะเด่นของผู้เรียน">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="identityRate">ร้อยละผู้เรียนบรรลุอัตลักษณ์ (%)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="identityRate" min="0" max="100" step="0.1" placeholder="0 - 100">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="coreValues">ค่านิยมร่วมขององค์กร (Core Values)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="text" id="coreValues" placeholder="วัฒนธรรมการทำงานร่วมกันของครู">
+              </div>
+
+              <div class="field span-2-md">
+                <div class="field-label-row">
+                  <label for="annualFocus">จุดเน้นเร่งด่วนประจำปีการศึกษา</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="text" id="annualFocus" placeholder="ประเด็นเร่งด่วนที่ต้องการเน้นในปีการศึกษานี้">
+              </div>
+
+              <div class="field span-full">
+                <div class="field-label-row">
+                  <label for="oldDirection">วิสัยทัศน์ / พันธกิจ / เป้าประสงค์เดิม</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <textarea id="oldDirection" placeholder="วางข้อความจากแผนฉบับเดิม (หากต้องการให้นำมาอ้างอิงเปรียบเทียบในการทบทวนทิศทางใหม่)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Learner Outcomes & 3-Year Baselines -->
+          <div class="card" id="sec-cat1">
+            <div class="section-header">
+              <div>
+                <span class="section-num-tag">หมวดที่ 2</span>
+                <h2 class="section-title">ข้อมูลผลลัพธ์และคุณภาพผู้เรียน (ตัวเลขเส้นฐาน Baseline)</h2>
+                <p class="section-desc">จำเป็นต้องระบุคะแนนเฉลี่ยปีล่าสุดและสรุปสภาพคุณภาพผู้เรียน ส่วนข้อมูลย้อนหลังปีที่ 1–2 กรอกเพิ่มเพื่อคำนวณแนวโน้ม 3 ปีได้</p>
+              </div>
+            </div>
+
+            <div class="form-grid cols-3">
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="scoreY1">ผลสัมฤทธิ์เฉลี่ย (3 ปีก่อน: ปีที่ 1)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="scoreY1" min="0" max="100" step="0.01" placeholder="ร้อยละเฉลี่ยรวม (%)">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="scoreY2">ผลสัมฤทธิ์เฉลี่ย (2 ปีก่อน: ปีที่ 2)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="scoreY2" min="0" max="100" step="0.01" placeholder="ร้อยละเฉลี่ยรวม (%)">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="scoreY3">ผลสัมฤทธิ์เฉลี่ยปีล่าสุด (Baseline)<span class="req-star">*</span></label>
+                </div>
+                <input type="number" id="scoreY3" min="0" max="100" step="0.01" required placeholder="ร้อยละเฉลี่ยรวมปีล่าสุด (0-100)">
+                <span class="error-msg" id="err-scoreY3">กรุณาระบุคะแนนผลสัมฤทธิ์เฉลี่ยปีล่าสุด (0–100)</span>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="literacyRate">อัตราอ่านออกเขียนได้ / สมรรถนะ (%)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="literacyRate" min="0" max="100" step="0.1" placeholder="0 - 100">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="attendanceRate">อัตราการมาเรียนเฉลี่ย (%)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="attendanceRate" min="0" max="100" step="0.1" placeholder="0 - 100">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="dropoutRate">อัตราออกกลางคัน / กลุ่มเสี่ยง (%)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="dropoutRate" min="0" max="100" step="0.1" placeholder="0 - 100">
+              </div>
+
+              <div class="field span-full">
+                <div class="field-label-row">
+                  <label for="learnerDetails">สรุปสภาพคุณภาพผู้เรียน จุดเด่น และปัญหาที่ต้องการยกระดับ<span class="req-star">*</span></label>
+                </div>
+                <textarea id="learnerDetails" required placeholder="ระบุวิชาหรือทักษะที่โดดเด่น วิชาที่ต้องเร่งยกระดับ ทักษะการคิดวิเคราะห์ ภาษา ดิจิทัล หรือสภาพปัญหาผู้เรียนที่พบจริง..."></textarea>
+                <span class="error-msg" id="err-learnerDetails">กรุณาสรุปสภาพคุณภาพผู้เรียนเพื่อใช้สกัดประเด็นยุทธศาสตร์</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Teachers & Operations -->
+          <div class="card" id="sec-cat2">
+            <div class="section-header">
+              <div>
+                <span class="section-num-tag">หมวดที่ 3</span>
+                <h2 class="section-title">ข้อมูลครู บุคลากร และกระบวนการจัดการเรียนรู้ (People &amp; Operations)</h2>
+                <p class="section-desc">จำเป็นต้องระบุจำนวนครูเพื่อคำนวณอัตราส่วนดูแลผู้เรียน ส่วนข้อมูลสัดส่วนวิชาเอกและรายละเอียดภาระงานกรอกเสริมได้</p>
+              </div>
+            </div>
+
+            <div class="form-grid cols-3">
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="teacherCount">จำนวนครูและบุคลากรทั้งหมด (คน)<span class="req-star">*</span></label>
+                </div>
+                <input type="number" id="teacherCount" min="1" required placeholder="เช่น 28">
+                <span class="error-msg" id="err-teacherCount">กรุณาระบุจำนวนครูและบุคลากร (มากกว่า 0)</span>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="majorMatchPct">ร้อยละครูสอนตรงวิชาเอก (%)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="majorMatchPct" min="0" max="100" step="0.1" placeholder="0 - 100">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="activeLearningPct">ร้อยละครูใช้ Active Learning (%)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="activeLearningPct" min="0" max="100" step="0.1" placeholder="0 - 100">
+              </div>
+
+              <div class="field span-full">
+                <div class="field-label-row">
+                  <label for="teacherDetails">รายละเอียดเพิ่มเติมด้านบุคลากร การเกษียณ/ย้าย และภาระงานพิเศษ</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <textarea id="teacherDetails" placeholder="ระบุความเชี่ยวชาญของครู สาขาวิชาที่ขาดแคลน แนวโน้มการเกษียณ/ย้าย หรือภาระงานเอกสารนอกเหนือการสอน..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4: Infrastructure & IT (Optional) -->
+          <div class="card" id="sec-cat3">
+            <div class="section-header">
+              <div>
+                <span class="section-num-tag">หมวดที่ 4 · ข้อมูลเสริม</span>
+                <h2 class="section-title">ทรัพยากร โครงสร้างพื้นฐาน และระบบเทคโนโลยีดิจิทัล (Resources &amp; IT)</h2>
+                <p class="section-desc">ข้อมูลความพร้อมของอาคาร ห้องปฏิบัติการ ระบบเครือข่ายอินเทอร์เน็ต และสื่อการเรียนรู้ (เว้นว่างได้หากไม่มีประเด็นเร่งด่วน)</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field span-full">
+                <div class="field-label-row">
+                  <label for="infraDetails">สภาพอาคารสถานที่ ห้องปฏิบัติการ เครือข่ายอินเทอร์เน็ต และสื่อดิจิทัล</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <textarea id="infraDetails" placeholder="ระบุความพร้อมของห้องเรียน ระบบเครือข่าย อุปกรณ์คอมพิวเตอร์ แพลตฟอร์มการเรียนรู้ หรือรายการที่ชำรุดขาดแคลน..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 5: Finance & Budget -->
+          <div class="card" id="sec-cat4">
+            <div class="section-header">
+              <div>
+                <span class="section-num-tag">หมวดที่ 5</span>
+                <h2 class="section-title">การเงิน เพดานงบพัฒนาโครงการ และประสิทธิภาพโครงการเดิม (Finance)</h2>
+                <p class="section-desc">จำเป็นต้องระบุวงเงินงบพัฒนาที่ใช้จัดทำโครงการได้จริงต่อปี เพื่อคำนวณสัดส่วนงบประมาณมุ่งเน้นผลงานอย่างแม่นยำ</p>
+              </div>
+            </div>
+
+            <div class="form-grid cols-3">
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="totalBudget">งบประมาณรายรับรวมต่อปี (บาท)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="totalBudget" min="0" step="1000" placeholder="งบอุดหนุน + รายได้อื่นๆ">
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="netActionBudget">วงเงินงบพัฒนาโครงการสุทธิต่อปี (บาท)<span class="req-star">*</span></label>
+                </div>
+                <input type="number" id="netActionBudget" min="0" step="1000" required placeholder="งบที่ใช้ทำโครงการได้จริงหลังหักรายจ่ายประจำ">
+                <span class="error-msg" id="err-netActionBudget">กรุณาระบุวงเงินงบพัฒนาโครงการที่ใช้ได้จริง (0 บาทขึ้นไป)</span>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="projectCount">จำนวนโครงการย่อยในปีที่ผ่านมา</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <input type="number" id="projectCount" min="0" placeholder="จำนวนโครงการ (เช่น 25 หรือ 55)">
+              </div>
+
+              <div class="field span-full">
+                <div class="field-label-row">
+                  <label for="financeDetails">การระดมทรัพยากรเพิ่มเติม และโครงการเดิมที่ซ้ำซ้อน/ควรยุบรวม</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <textarea id="financeDetails" placeholder="ระบุแหล่งทุนสนับสนุนจากศิษย์เก่า/ชุมชน หรือลักษณะโครงการเดิมที่ต้องการคัดกรองยุบรวม..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 6: SAR / ONESQA & Policy (Optional) -->
+          <div class="card" id="sec-cat5">
+            <div class="section-header">
+              <div>
+                <span class="section-num-tag">หมวดที่ 6 · ข้อมูลเสริม</span>
+                <h2 class="section-title">ผลการประเมินคุณภาพ (SAR / สมศ.) และนโยบายต้นสังกัด</h2>
+                <p class="section-desc">กรอกข้อเสนอแนะจากรายงาน SAR หรือ สมศ. เพื่อผูกเข้ากับยุทธศาสตร์โดยตรง (หากเว้นว่าง ระบบจะผูกกับกรอบ 3 มาตรฐานหลัก สมศ. มาตรฐานให้)</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field span-full">
+                <div class="field-label-row">
+                  <label for="qaPolicyDetails">ข้อเสนอแนะจาก SAR ปีล่าสุด / ผลประเมิน สมศ. / นโยบายเขตพื้นที่</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <textarea id="qaPolicyDetails" placeholder="ระบุประเด็นที่คณะกรรมการแนะนำให้พัฒนาต่อยอด หรือเรื่องที่เป็นปัญหาซ้ำซ้อนและจุดเน้นของต้นสังกัด..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 7: External STEP & Stakeholders -->
+          <div class="card" id="sec-cat6">
+            <div class="section-header">
+              <div>
+                <span class="section-num-tag">หมวดที่ 7</span>
+                <h2 class="section-title">สภาพแวดล้อมภายนอก (STEP) และความคาดหวังของผู้มีส่วนได้ส่วนเสีย</h2>
+                <p class="section-desc">จำเป็นต้องระบุบริบทภายนอกอย่างน้อย 1 ช่อง เพื่อสกัดโอกาส (O) และอุปสรรค (T) สำหรับจับคู่กลยุทธ์ TOWS Matrix</p>
+              </div>
+            </div>
+
+            <div class="form-grid cols-2">
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="externalStep">บริบทภายนอก (ประชากร เศรษฐกิจ เทคโนโลยี ความร่วมมือ/คู่แข่ง)<span class="req-star">*</span></label>
+                </div>
+                <textarea id="externalStep" required placeholder="ระบุแนวโน้มเด็กในพื้นที่ รายได้ผู้ปกครอง ความร่วมมือกับหน่วยงานภายนอก หรือความเสี่ยง/การแข่งขันรอบโรงเรียน..."></textarea>
+                <span class="error-msg" id="err-externalStep">กรุณาระบุข้อมูลสภาพแวดล้อมภายนอกของสถานศึกษา</span>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="stakeholderVoice">เสียงสะท้อนผู้มีส่วนได้ส่วนเสีย (นักเรียน ผู้ปกครอง กรรมการ ชุมชน)</label>
+                  <span class="opt-tag">ไม่บังคับ</span>
+                </div>
+                <textarea id="stakeholderVoice" placeholder="ระบุสิ่งที่ผู้ปกครอง นักเรียน คณะกรรมการสถานศึกษา และชุมชนคาดหวังให้โรงเรียนพัฒนาเพิ่มเติม..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Footer -->
+          <div class="submit-bar">
+            <div>
+              <strong style="display:block; font-size:15px; color:var(--ink);">ประมวลผลและสังเคราะห์แผนกลยุทธ์สถานศึกษา</strong>
+              <span style="font-size:13.2px; color:var(--muted);">คำนวณคะแนนถ่วงน้ำหนัก IFE/EFE จับคู่กลยุทธ์ TOWS สร้างผัง Mind Map และจัดทำรายงานสรุป 5 บท</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="resetFormBtn" class="btn btn-secondary">ล้างข้อมูล</button>
+              <button type="submit" id="analyzeSubmitBtn" class="btn btn-primary btn-lg">
+                <span>เริ่มวิเคราะห์และสร้างแผนกลยุทธ์</span>
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SPIDER / MIND MAP DIAGRAM ==================== -->
+    <section id="panelDiagram" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDiagram">
+      <div id="diagramEmptyState" class="card empty-state">
+        <p>ยังไม่มีข้อมูลการวิเคราะห์ กรุณากรอกข้อมูลจำเป็นในขั้นตอนที่ 01 แล้วกดปุ่มเริ่มวิเคราะห์</p>
+      </div>
+
+      <div id="diagramContent" style="display:none;">
+        <div class="card" style="margin-bottom:16px; padding:16px 20px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <h2 class="section-title" style="font-size:17px;">ผังโครงข่ายใยแมงมุมความเชื่อมโยงการวิเคราะห์กลยุทธ์ (Strategic Analysis Mind Map)</h2>
+              <p class="section-desc" style="margin:2px 0 0;">คลิกเลือกโหนดใดก็ได้ในผังเพื่อตรวจสอบที่มาของข้อมูล กระบวนการคำนวณ และความเชื่อมโยงไปสู่ยุทธศาสตร์</p>
+            </div>
+            <button type="button" id="goToSummaryFromDiagramBtn" class="btn btn-primary btn-sm">
+              เปิดเอกสารสรุปแผนกลยุทธ์ (ขั้นตอนที่ 03) →
+            </button>
+          </div>
+        </div>
+
+        <div class="diagram-layout">
+          <div class="diagram-canvas-card">
+            <div class="diagram-toolbar">
+              <span style="font-size:13px; color:var(--ink-secondary); font-weight:600;" id="diagramSchoolLabel">ผังความเชื่อมโยงระบบวิเคราะห์</span>
+              <div class="diagram-controls">
+                <button type="button" class="btn btn-secondary btn-sm" id="zoomOutBtn" aria-label="ย่อผัง">−</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="zoomResetBtn">100%</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="zoomInBtn" aria-label="ขยายผัง">+</button>
+              </div>
+            </div>
+            <div class="svg-viewport" id="svgViewport">
+              <svg id="mindmapSvg" class="mindmap-svg" viewBox="0 0 1000 720" role="img" aria-label="ผังใยแมงมุมการวิเคราะห์แผนกลยุทธ์"></svg>
+            </div>
+          </div>
+
+          <aside class="node-inspector" id="nodeInspector" aria-live="polite">
+            <span class="inspector-tag" id="inspCategory">แกนกลางระบบ</span>
+            <h3 class="inspector-title" id="inspTitle">เลือกโหนดในผังเพื่อดูรายละเอียด</h3>
+            <div class="inspector-block">
+              <h4>บทบาทและกระบวนการวิเคราะห์</h4>
+              <p id="inspWhat" style="margin:0; font-size:13.8px; color:var(--ink-secondary);"></p>
+            </div>
+            <div class="inspector-block">
+              <h4>ข้อมูลตั้งต้นที่ดึงมาใช้</h4>
+              <ul class="inspector-list" id="inspInputs"></ul>
+            </div>
+            <div class="inspector-block">
+              <h4>ผลลัพธ์จากการคำนวณ</h4>
+              <ul class="inspector-list" id="inspOutputs"></ul>
+            </div>
+            <div class="inspector-block">
+              <h4>จุดเชื่อมโยงที่เกี่ยวข้อง</h4>
+              <div class="connected-pills" id="inspLinks"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STRATEGIC PLAN SUMMARY & PDF ==================== -->
+    <section id="panelSummary" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSummary">
+      <div id="summaryEmptyState" class="card empty-state">
+        <p>ยังไม่มีข้อมูลสรุป กรุณากรอกข้อมูลจำเป็นในขั้นตอนที่ 01 แล้วกดปุ่มเริ่มวิเคราะห์</p>
+      </div>
+
+      <div id="summaryContent" style="display:none;">
+        <!-- Print-Only Document Header -->
+        <div class="print-only-cover" id="printCoverHeader">
+          <h1 id="printCoverTitle">เอกสารสรุปการวิเคราะห์และสังเคราะห์แผนพัฒนาคุณภาพการศึกษา</h1>
+          <p id="printCoverMeta"></p>
+        </div>
+
+        <!-- Screen Action Toolbar -->
+        <div class="report-toolbar-card">
+          <div class="report-toolbar-top">
+            <div>
+              <h2 style="margin:0 0 4px; font-size:19px; color:var(--ink);" id="sumDocHeaderTitle">เอกสารสรุปข้อมูลสำหรับจัดทำเล่มแผนกลยุทธ์สถานศึกษา</h2>
+              <p style="margin:0; font-size:13.5px; color:var(--muted);" id="sumEngineBadge">
+                โครงสร้างมาตรฐาน 5 บท ครบถ้วนตามกรอบ Evidence-Based Hybrid Model (SWOT · IFE/EFE · TOWS · BSC · RBM · KPI/OKRs · PDCA)
+              </p>
+            </div>
+            <div class="report-actions">
+              <button type="button" id="copyFullPlanBtn" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>คัดลอกเนื้อหาทั้งฉบับ</span>
+              </button>
+              <button type="button" id="downloadPdfBtn" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>ดาวน์โหลด PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="pdfSandboxNotice" class="pdf-sandbox-note" role="status">
+            <strong>คำแนะนำสำหรับการบันทึกไฟล์ PDF:</strong> ในหน้าต่างแสดงตัวอย่าง (Preview) ระบบความปลอดภัยของเบราว์เซอร์จะจำกัดคำสั่งพิมพ์และดาวน์โหลดโดยตรง คุณสามารถกดไอคอน <strong>Download</strong> ที่แถบเครื่องมือมุมขวาบนของพาเนลเพื่อเปิดไฟล์นี้บนเบราว์เซอร์ปกติ แล้วกดปุ่ม <strong>ดาวน์โหลด PDF</strong> (เลือก Destination: Save as PDF) เพื่อรับไฟล์ PDF ภาษาไทยขนาด A4 ที่คมชัดครบทุกหน้าได้ทันที
+          </div>
+        </div>
+
+        <!-- Executive Summary Metrics -->
+        <div class="kpi-strip" id="executiveKpiStrip"></div>
+
+        <!-- 5-Chapter Structured Plan Container -->
+        <div id="summarySectionsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ANALYSIS PROGRESS MODAL ==================== -->
+  <div class="modal-backdrop" id="analysisModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="progress-modal">
+      <div class="progress-header-row">
+        <h2 class="modal-title" id="modalTitle">กำลังประมวลผลแผนกลยุทธ์สถานศึกษา</h2>
+        <span class="progress-pct-badge" id="progressPctNum">0%</span>
+      </div>
+      <p class="modal-stage-label" id="modalStageText">กำลังตรวจสอบความสมบูรณ์ของข้อมูลตั้งต้น...</p>
+
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+
+      <ul class="stage-checklist" id="stageChecklist">
+        <li class="stage-item" data-stage="0"><span class="stage-bullet">1</span><span>ตรวจสอบข้อมูลเส้นฐาน (Baseline) และคำนวณสัดส่วนโครงสร้างองค์กร</span></li>
+        <li class="stage-item" data-stage="1"><span class="stage-bullet">2</span><span>จำแนกปัจจัยภายใน (PRIMO-F) และปัจจัยภายนอก (STEP)</span></li>
+        <li class="stage-item" data-stage="2"><span class="stage-bullet">3</span><span>คำนวณคะแนนถ่วงน้ำหนัก IFE / EFE และพิกัดสถานภาพเชิงกลยุทธ์</span></li>
+        <li class="stage-item" data-stage="3"><span class="stage-bullet">4</span><span>จับคู่ทางเลือกกลยุทธ์ TOWS Matrix (SO, WO, ST, WT)</span></li>
+        <li class="stage-item" data-stage="4"><span class="stage-bullet">5</span><span>สังเคราะห์วิสัยทัศน์ พันธกิจ เป้าประสงค์ แผนที่ BSC และ RBM / OKRs</span></li>
+        <li class="stage-item" data-stage="5"><span class="stage-bullet">6</span><span>สร้างผังโครงข่าย Mind Map และจัดหน้าเอกสารสรุป 5 บท</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let analysisResult = null;
+      const mindmapState = {
+        scale: 1,
+        tx: 0,
+        ty: 0,
+        dragging: false,
+        startX: 0,
+        startY: 0,
+        selectedNodeId: 'hub'
+      };
+
+      // DOM References
+      const tabBtnInput = document.getElementById('tabBtnInput');
+      const tabBtnDiagram = document.getElementById('tabBtnDiagram');
+      const tabBtnSummary = document.getElementById('tabBtnSummary');
+      const panelInput = document.getElementById('panelInput');
+      const panelDiagram = document.getElementById('panelDiagram');
+      const panelSummary = document.getElementById('panelSummary');
+
+      const topbarLed = document.getElementById('topbarLed');
+      const topbarStatusText = document.getElementById('topbarStatusText');
+
+      const form = document.getElementById('strategicInputForm');
+      const validationBanner = document.getElementById('validationBanner');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      const analysisModal = document.getElementById('analysisModal');
+      const progressPctNum = document.getElementById('progressPctNum');
+      const modalStageText = document.getElementById('modalStageText');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const stageItems = Array.from(document.querySelectorAll('#stageChecklist .stage-item'));
+
+      // Strictly Required Fields (8 indispensable fields)
+      const requiredFields = [
+        { id: 'schoolName', label: 'ชื่อสถานศึกษา' },
+        { id: 'schoolLevel', label: 'ระดับการศึกษาที่เปิดสอน' },
+        { id: 'studentCount', label: 'จำนวนนักเรียนทั้งหมด', type: 'positiveNumber' },
+        { id: 'scoreY3', label: 'ผลสัมฤทธิ์เฉลี่ยปีล่าสุด (Baseline)', type: 'percent' },
+        { id: 'learnerDetails', label: 'สรุปสภาพคุณภาพผู้เรียน' },
+        { id: 'teacherCount', label: 'จำนวนครูและบุคลากรทั้งหมด', type: 'positiveNumber' },
+        { id: 'netActionBudget', label: 'วงเงินงบพัฒนาโครงการสุทธิต่อปี', type: 'nonNegativeNumber' },
+        { id: 'externalStep', label: 'บริบทสภาพแวดล้อมภายนอก' }
+      ];
+
+      // Optional numeric fields to validate range ONLY if user typed something
+      const optionalNumericFields = [
+        { id: 'identityRate', label: 'ร้อยละผู้เรียนบรรลุอัตลักษณ์ (%)', min: 0, max: 100 },
+        { id: 'scoreY1', label: 'ผลสัมฤทธิ์เฉลี่ยปีที่ 1 (%)', min: 0, max: 100 },
+        { id: 'scoreY2', label: 'ผลสัมฤทธิ์เฉลี่ยปีที่ 2 (%)', min: 0, max: 100 },
+        { id: 'literacyRate', label: 'อัตราอ่านออกเขียนได้ / สมรรถนะ (%)', min: 0, max: 100 },
+        { id: 'attendanceRate', label: 'อัตราการมาเรียนเฉลี่ย (%)', min: 0, max: 100 },
+        { id: 'dropoutRate', label: 'อัตราออกกลางคัน / กลุ่มเสี่ยง (%)', min: 0, max: 100 },
+        { id: 'majorMatchPct', label: 'ร้อยละครูสอนตรงวิชาเอก (%)', min: 0, max: 100 },
+        { id: 'activeLearningPct', label: 'ร้อยละครูใช้ Active Learning (%)', min: 0, max: 100 },
+        { id: 'totalBudget', label: 'งบประมาณรายรับรวมต่อปี (บาท)', min: 0, max: Infinity },
+        { id: 'projectCount', label: 'จำนวนโครงการย่อยในปีที่ผ่านมา', min: 0, max: Infinity }
+      ];
+
+      // Switch Tabs
+      function switchTab(targetId) {
+        const tabs = [
+          { id: 'input', btn: tabBtnInput, panel: panelInput },
+          { id: 'diagram', btn: tabBtnDiagram, panel: panelDiagram },
+          { id: 'summary', btn: tabBtnSummary, panel: panelSummary }
+        ];
+        tabs.forEach(function (t) {
+          const active = t.id === targetId;
+          t.btn.classList.toggle('active', active);
+          t.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.panel.classList.toggle('active', active);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabBtnInput.addEventListener('click', function () { switchTab('input'); });
+      tabBtnDiagram.addEventListener('click', function () { switchTab('diagram'); });
+      tabBtnSummary.addEventListener('click', function () { switchTab('summary'); });
+      document.getElementById('goToSummaryFromDiagramBtn').addEventListener('click', function () {
+        switchTab('summary');
+      });
+
+      // Sidebar Scroll Navigation
+      document.querySelectorAll('.cat-nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const sec = document.getElementById(btn.getAttribute('data-scroll'));
+          if (sec) {
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Validate Single Required Field
+      function checkFieldValidQuiet(spec) {
+        const el = document.getElementById(spec.id);
+        if (!el) return true;
+        const val = el.value.trim();
+        if (val === '') return false;
+        if (spec.type === 'positiveNumber') {
+          const n = parseFloat(val);
+          return !isNaN(n) && n > 0;
+        }
+        if (spec.type === 'nonNegativeNumber') {
+          const n = parseFloat(val);
+          return !isNaN(n) && n >= 0;
+        }
+        if (spec.type === 'percent') {
+          const n = parseFloat(val);
+          return !isNaN(n) && n >= 0 && n <= 100;
+        }
+        return true;
+      }
+
+      function validateSingleField(spec) {
+        const el = document.getElementById(spec.id);
+        const errEl = document.getElementById('err-' + spec.id);
+        const valid = checkFieldValidQuiet(spec);
+        if (el) {
+          el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+        }
+        if (errEl) {
+          errEl.classList.toggle('visible', !valid);
+        }
+        return valid;
+      }
+
+      function updateSidebarAndTopbarStatus() {
+        let filledCount = 0;
+        requiredFields.forEach(function (spec) {
+          if (checkFieldValidQuiet(spec)) filledCount += 1;
+        });
+
+        topbarStatusText.textContent = 'ข้อมูลจำเป็น: ' + filledCount + ' / ' + requiredFields.length + ' รายการ';
+        topbarLed.classList.toggle('ready', filledCount === requiredFields.length);
+
+        // Update 7 section badges
+        const reqSections = [
+          { badgeId: 'badgeCat7', reqIds: ['schoolName', 'schoolLevel', 'studentCount'] },
+          { badgeId: 'badgeCat1', reqIds: ['scoreY3', 'learnerDetails'] },
+          { badgeId: 'badgeCat2', reqIds: ['teacherCount'] },
+          { badgeId: 'badgeCat4', reqIds: ['netActionBudget'] },
+          { badgeId: 'badgeCat6', reqIds: ['externalStep'] }
+        ];
+
+        reqSections.forEach(function (sec) {
+          const badge = document.getElementById(sec.badgeId);
+          if (!badge) return;
+          const ok = sec.reqIds.every(function (id) {
+            const spec = requiredFields.find(function (r) { return r.id === id; });
+            return spec ? checkFieldValidQuiet(spec) : true;
+          });
+          if (ok) {
+            badge.textContent = 'ครบแล้ว ✓';
+            badge.className = 'nav-badge done';
+          } else {
+            badge.textContent = 'จำเป็น *';
+            badge.className = 'nav-badge req-pending';
+          }
+        });
+
+        // Optional-only sections (Cat 4: infraDetails, Cat 6: qaPolicyDetails)
+        const optSections = [
+          { badgeId: 'badgeCat3', fieldId: 'infraDetails' },
+          { badgeId: 'badgeCat5', fieldId: 'qaPolicyDetails' }
+        ];
+        optSections.forEach(function (sec) {
+          const badge = document.getElementById(sec.badgeId);
+          const el = document.getElementById(sec.fieldId);
+          if (!badge || !el) return;
+          if (el.value.trim() !== '') {
+            badge.textContent = 'ระบุแล้ว ✓';
+            badge.className = 'nav-badge done';
+          } else {
+            badge.textContent = 'เสริม';
+            badge.className = 'nav-badge';
+          }
+        });
+      }
+
+      // Attach Input Listeners
+      requiredFields.forEach(function (spec) {
+        const el = document.getElementById(spec.id);
+        if (!el) return;
+        el.addEventListener('blur', function () {
+          validateSingleField(spec);
+          updateSidebarAndTopbarStatus();
+        });
+        el.addEventListener('input', function () {
+          if (el.getAttribute('aria-invalid') === 'true') {
+            validateSingleField(spec);
+          }
+          updateSidebarAndTopbarStatus();
+        });
+        el.addEventListener('change', function () {
+          if (el.getAttribute('aria-invalid') === 'true') {
+            validateSingleField(spec);
+          }
+          updateSidebarAndTopbarStatus();
+        });
+      });
+
+      ['infraDetails', 'qaPolicyDetails'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', updateSidebarAndTopbarStatus);
+        }
+      });
+
+      resetFormBtn.addEventListener('click', function () {
+        form.reset();
+        form.querySelectorAll('[aria-invalid]').forEach(function (el) {
+          el.removeAttribute('aria-invalid');
+        });
+        form.querySelectorAll('.error-msg').forEach(function (el) {
+          el.classList.remove('visible');
+        });
+        validationBanner.classList.remove('visible');
+        validationBanner.textContent = '';
+        updateSidebarAndTopbarStatus();
+      });
+
+      // Collect Form Data Safely
+      function collectFormData() {
+        function val(id) {
+          const el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        }
+        function num(id) {
+          const raw = val(id);
+          if (raw === '') return null;
+          const v = parseFloat(raw);
+          return isNaN(v) ? null : v;
+        }
+        return {
+          horizon: parseInt(val('planHorizon') || '3', 10),
+          schoolName: val('schoolName'),
+          schoolLevel: val('schoolLevel'),
+          studentCount: num('studentCount') || 1,
+          philosophy: val('philosophy'),
+          schoolUniqueness: val('schoolUniqueness'),
+          studentIdentity: val('studentIdentity'),
+          identityRate: num('identityRate'),
+          coreValues: val('coreValues'),
+          annualFocus: val('annualFocus'),
+          oldDirection: val('oldDirection'),
+          scoreY1: num('scoreY1'),
+          scoreY2: num('scoreY2'),
+          scoreY3: num('scoreY3') !== null ? num('scoreY3') : 0,
+          literacyRate: num('literacyRate'),
+          attendanceRate: num('attendanceRate'),
+          dropoutRate: num('dropoutRate'),
+          learnerDetails: val('learnerDetails'),
+          teacherCount: num('teacherCount') || 1,
+          majorMatchPct: num('majorMatchPct'),
+          activeLearningPct: num('activeLearningPct'),
+          teacherDetails: val('teacherDetails'),
+          infraDetails: val('infraDetails'),
+          totalBudget: num('totalBudget'),
+          netActionBudget: num('netActionBudget') !== null ? num('netActionBudget') : 0,
+          projectCount: num('projectCount'),
+          financeDetails: val('financeDetails'),
+          qaPolicyDetails: val('qaPolicyDetails'),
+          externalStep: val('externalStep'),
+          stakeholderVoice: val('stakeholderVoice')
+        };
+      }
+
+      // Formatting Helpers
+      function formatMoney(n) {
+        if (n === null || n === undefined || isNaN(n)) return '-';
+        return Number(n).toLocaleString('th-TH', { maximumFractionDigits: 0 });
+      }
+
+      function formatDec(n, digits) {
+        if (n === null || n === undefined || isNaN(n)) return '-';
+        const d = digits !== undefined ? digits : 2;
+        return Number(n).toLocaleString('th-TH', {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        });
+      }
+
+      function truncateText(str, maxLen) {
+        if (!str) return '';
+        return str.length > maxLen ? str.slice(0, maxLen) + '...' : str;
+      }
+
+      // Semantic Text Parsing Helpers
+      function extractClauses(text) {
+        if (!text) return [];
+        return text
+          .split(/[\n\r•\-–;]+|(?:\d+\.\s+)/)
+          .map(function (s) { return s.replace(/^[,.\s]+|[,.\s]+$/g, '').trim(); })
+          .filter(function (s) { return s.length >= 5; });
+      }
+
+      function evaluateClausePolarityAndIntensity(clause) {
+        const negWords = [
+          'ขาดแคลน', 'ขาด', 'ไม่เพียงพอ', 'ต่ำ', 'ลดลง', 'ถดถอย', 'ภาระงาน', 'ซ้ำซ้อน', 'ชำรุด',
+          'เสื่อมโทรม', 'ล่าช้า', 'จำกัด', 'ปัญหา', 'เสี่ยง', 'ออกกลางคัน', 'ยากจน', 'หนี้สิน',
+          'ไม่ตรงวิชาเอก', 'เกษียณ', 'ย้าย', 'คู่แข่ง', 'ไม่ครอบคลุม', 'ติดขัด', 'อ่อน', 'น้อย', 'ซ้ำซาก'
+        ];
+        const posWords = [
+          'โดดเด่น', 'เด่น', 'เข้มแข็ง', 'เพียงพอ', 'สูง', 'เพิ่มขึ้น', 'รางวัล', 'ความร่วมมือ', 'สนับสนุน',
+          'ทันสมัย', 'ครอบคลุม', 'พร้อม', 'เชี่ยวชาญ', 'นวัตกรรม', 'ยอมรับ', 'มีส่วนร่วม', 'ดีเยี่ยม', 'โอกาส', 'ต้นแบบ'
+        ];
+        const highIntensityWords = [
+          'มาก', 'เร่งด่วน', 'วิกฤต', 'ต่อเนื่อง', 'ระดับชาติ', 'ดีเยี่ยม', 'ต้นแบบ', 'ซ้ำซาก', 'หนัก', 'ทุกปี', 'สูงสุด'
+        ];
+
+        let neg = 0;
+        let pos = 0;
+        let intense = false;
+
+        negWords.forEach(function (w) { if (clause.indexOf(w) !== -1) neg += 1; });
+        posWords.forEach(function (w) { if (clause.indexOf(w) !== -1) pos += 1; });
+        highIntensityWords.forEach(function (w) { if (clause.indexOf(w) !== -1) intense = true; });
+
+        const impact = intense || Math.abs(pos - neg) >= 2 ? 5 : 4;
+        const prob = intense ? 5 : 4;
+
+        if (neg > pos) return { polarity: 'negative', impact: impact, prob: prob };
+        if (pos > neg) return { polarity: 'positive', impact: impact, prob: prob };
+        return { polarity: 'neutral', impact: 3, prob: 4 };
+      }
+
+      function detectPrimoTag(clause, fallbackTag) {
+        if (/ครู|บุคลากร|ผู้บริหาร|วิทยฐานะ|สอน|อบรม|เกษียณ/.test(clause)) return 'P (People - บุคลากร)';
+        if (/อาคาร|ห้อง|คอมพิวเตอร์|อินเทอร์เน็ต|เครือข่าย|อุปกรณ์|แหล่งเรียนรู้/.test(clause)) return 'R (Resources - ทรัพยากร)';
+        if (/นวัตกรรม|ดิจิทัล|เทคโนโลยี|สื่อ|แพลตฟอร์ม|ออนไลน์|Active/i.test(clause)) return 'I (Innovation - นวัตกรรม)';
+        if (/เอกลักษณ์|ชื่อเสียง|ยอมรับ|รางวัล|ภาพลักษณ์|ประชาสัมพันธ์/.test(clause)) return 'M (Marketing - ภาพลักษณ์)';
+        if (/งบประมาณ|การเงิน|ระดมทุน|ค่าใช้จ่าย|อุดหนุน/.test(clause)) return 'F (Finance - การเงิน)';
+        if (/บริหาร|โครงการ|เอกสาร|ประกันคุณภาพ|SAR|สมศ|วัดผล|หลักสูตร/.test(clause)) return 'O (Operations - การดำเนินงาน)';
+        return fallbackTag;
+      }
+
+      function detectStepTag(clause) {
+        if (/เทคโนโลยี|ดิจิทัล|AI|ออนไลน์|อินเทอร์เน็ต/i.test(clause)) return 'T (Technology - เทคโนโลยี)';
+        if (/เศรษฐกิจ|รายได้|อาชีพ|ยากจน|ทุน|งบ|ค่าครองชีพ/.test(clause)) return 'E (Economic - เศรษฐกิจ)';
+        if (/นโยบาย|กระทรวง|สพฐ|เขตพื้นที่|สมศ|กฎหมาย|ภาครัฐ/.test(clause)) return 'P (Political - นโยบายรัฐ)';
+        return 'S (Social - สังคม/ประชากร/ชุมชน)';
+      }
+
+      // Classify School Size (Thai Ministry Criteria)
+      function classifySchoolSize(students) {
+        if (students <= 119) {
+          return {
+            tier: 'สถานศึกษาขนาดเล็ก',
+            approach: 'เน้นโครงสร้างแผนกระชับ ยุบรวมโครงการให้บูรณาการเป็นเนื้อเดียวกับการสอนปกติ เพื่อลดภาระงานเอกสารของครูที่มีจำกัด'
+          };
+        }
+        if (students <= 599) {
+          return {
+            tier: 'สถานศึกษาขนาดกลาง',
+            approach: 'จัดโครงสร้างแผนสมดุล 4 มิติ (BSC) ควบคู่การตั้ง OKRs ระดับฝ่ายงานและกลุ่มสาระฯ เพื่อยกระดับผลสัมฤทธิ์อย่างคล่องตัว'
+          };
+        }
+        if (students <= 1499) {
+          return {
+            tier: 'สถานศึกษาขนาดใหญ่',
+            approach: 'บริหารด้วยแผนที่กลยุทธ์ BSC ระยะยาว เชื่อมเกณฑ์คุณภาพ สมศ. และกระจายค่าเป้าหมาย OKRs ลงสู่หัวหน้ากลุ่มสาระการเรียนรู้ครบทุกสายชั้น'
+          };
+        }
+        return {
+          tier: 'สถานศึกษาขนาดใหญ่พิเศษ',
+          approach: 'บริหารจัดการเชิงระบบด้วย BSC และ RBM เต็มรูปแบบ กระจายอำนาจการขับเคลื่อน OKRs รายกลุ่มสาระฯ และบริหารงบมุ่งเน้นผลงานอย่างเคร่งครัด'
+        };
+      }
+
+      // ==================== CORE STRATEGIC ANALYSIS ENGINE ====================
+      function runCoreStrategicEngine(data) {
+        const stRatio = data.studentCount / Math.max(1, data.teacherCount);
+        const sizeInfo = classifySchoolSize(data.studentCount);
+
+        const hasUniqueness = data.schoolUniqueness !== '';
+        const hasIdentity = data.studentIdentity !== '';
+        const uniquenessLabel = hasUniqueness ? data.schoolUniqueness : 'คุณภาพวิชาการและบริบทพื้นที่บริการ';
+        const identityLabel = hasIdentity ? data.studentIdentity : 'สมรรถนะสำคัญและคุณลักษณะอันพึงประสงค์ตามหลักสูตร';
+
+        // 1. 3-Year Academic Trend Analysis
+        let trendDelta = null;
+        let trendDirection = 'อ้างอิงตัวเลขเส้นฐานปีล่าสุด (สามารถเพิ่มเติมข้อมูลปีที่ 1–2 เพื่อเปรียบเทียบแนวโน้ม 3 ปีได้)';
+        if (data.scoreY1 !== null && data.scoreY2 !== null) {
+          trendDelta = data.scoreY3 - data.scoreY1;
+          const d12 = data.scoreY2 - data.scoreY1;
+          const d23 = data.scoreY3 - data.scoreY2;
+          if (d12 >= 0 && d23 > 0 && trendDelta > 1.0) {
+            trendDirection = 'เพิ่มขึ้นต่อเนื่อง 3 ปีติดต่อกัน (+' + formatDec(trendDelta, 2) + ' คะแนน จาก ' + formatDec(data.scoreY1, 2) + '% สู่ ' + formatDec(data.scoreY3, 2) + '%)';
+          } else if (d12 < 0 && d23 < 0 && trendDelta < -1.0) {
+            trendDirection = 'ลดลงต่อเนื่องในรอบ 3 ปี (' + formatDec(trendDelta, 2) + ' คะแนน จาก ' + formatDec(data.scoreY1, 2) + '% เหลือ ' + formatDec(data.scoreY3, 2) + '%)';
+          } else {
+            trendDirection = 'เปลี่ยนแปลงรวม ' + (trendDelta >= 0 ? '+' : '') + formatDec(trendDelta, 2) + ' คะแนน ในรอบ 3 ปี (' + formatDec(data.scoreY1, 2) + '% → ' + formatDec(data.scoreY2, 2) + '% → ' + formatDec(data.scoreY3, 2) + '%)';
+          }
+        } else if (data.scoreY1 !== null) {
+          trendDelta = data.scoreY3 - data.scoreY1;
+          trendDirection = (trendDelta >= 0 ? 'เพิ่มขึ้น +' : 'ลดลง ') + formatDec(trendDelta, 2) + ' คะแนน เทียบกับ 3 ปีก่อน';
+        } else if (data.scoreY2 !== null) {
+          trendDelta = data.scoreY3 - data.scoreY2;
+          trendDirection = (trendDelta >= 0 ? 'เพิ่มขึ้น +' : 'ลดลง ') + formatDec(trendDelta, 2) + ' คะแนน เทียบกับปีก่อนหน้า';
+        }
+
+        // 2. Quantitative & Semantic Extraction for Internal (PRIMO-F: S & W)
+        const strengths = [];
+        const weaknesses = [];
+
+        // Academic Baseline Factor
+        if (data.scoreY3 >= 70) {
+          strengths.push({
+            text: 'ผลสัมฤทธิ์ทางการเรียนอยู่ในระดับเข้มแข็งมาก (เส้นฐานปีล่าสุดร้อยละ ' + formatDec(data.scoreY3, 2) + ' · ' + trendDirection + ')',
+            tag: 'O (Operations - คุณภาพวิชาการ)',
+            impact: 5,
+            prob: 5
+          });
+        } else if (data.scoreY3 >= 60) {
+          strengths.push({
+            text: 'ผลสัมฤทธิ์ทางการเรียนมีฐานอยู่ในเกณฑ์น่าพอใจ (ร้อยละ ' + formatDec(data.scoreY3, 2) + ' · ' + trendDirection + ') พร้อมต่อยอดสู่ความเป็นเลิศ',
+            tag: 'O (Operations - คุณภาพวิชาการ)',
+            impact: 4,
+            prob: 4
+          });
+        } else if (data.scoreY3 < 50) {
+          weaknesses.push({
+            text: 'ผลสัมฤทธิ์ทางการเรียนเฉลี่ยยังต่ำกว่าเกณฑ์เป้าหมายอย่างมีนัยสำคัญ (เส้นฐานร้อยละ ' + formatDec(data.scoreY3, 2) + ' · ' + trendDirection + ') ต้องปฏิรูปการสอนซ่อมเสริมเร่งด่วน',
+            tag: 'O (Operations - คุณภาพวิชาการ)',
+            impact: 5,
+            prob: 5
+          });
+        } else {
+          weaknesses.push({
+            text: 'ผลสัมฤทธิ์ทางการเรียนเฉลี่ยอยู่ที่ร้อยละ ' + formatDec(data.scoreY3, 2) + ' (' + trendDirection + ') ยังต้องยกระดับทักษะการคิดวิเคราะห์ให้สูงขึ้น',
+            tag: 'O (Operations - คุณภาพวิชาการ)',
+            impact: 5,
+            prob: 4
+          });
+        }
+
+        // Student-to-Teacher Ratio Factor
+        if (stRatio <= 19) {
+          strengths.push({
+            text: 'อัตราส่วนนักเรียนต่อครูมีความคล่องตัวสูง (' + formatDec(stRatio, 1) + ' : 1 จากนักเรียน ' + formatMoney(data.studentCount) + ' คน ครู ' + formatMoney(data.teacherCount) + ' คน) เอื้อต่อการดูแลรายบุคคล',
+            tag: 'P (People - บุคลากร)',
+            impact: 4,
+            prob: 5
+          });
+        } else if (stRatio <= 24) {
+          strengths.push({
+            text: 'สัดส่วนนักเรียนต่อครูอยู่ในเกณฑ์มาตรฐาน (' + formatDec(stRatio, 1) + ' : 1) สามารถจัดกระบวนการเรียนรู้แบบกลุ่มย่อยได้เหมาะสม',
+            tag: 'P (People - บุคลากร)',
+            impact: 4,
+            prob: 4
+          });
+        } else {
+          weaknesses.push({
+            text: 'อัตราส่วนนักเรียนต่อครูค่อนข้างตึงตัว (' + formatDec(stRatio, 1) + ' : 1) ทำให้ภาระการติดตามดูแลผู้เรียนรายบุคคลของครูสูงกว่าเกณฑ์เฉลี่ย',
+            tag: 'P (People - บุคลากร)',
+            impact: stRatio > 30 ? 5 : 4,
+            prob: 4
+          });
+        }
+
+        // Optional Quantitative Signals
+        if (data.literacyRate !== null) {
+          if (data.literacyRate >= 90) {
+            strengths.push({
+              text: 'ผู้เรียนมีอัตราการอ่านออกเขียนได้และสมรรถนะพื้นฐานสูงถึงร้อยละ ' + formatDec(data.literacyRate, 1),
+              tag: 'O (Operations - สมรรถนะผู้เรียน)',
+              impact: 4,
+              prob: 5
+            });
+          } else if (data.literacyRate < 85) {
+            weaknesses.push({
+              text: 'อัตราการอ่านออกเขียนได้/สมรรถนะหลักอยู่ที่ร้อยละ ' + formatDec(data.literacyRate, 1) + ' ต้องคัดกรองและซ่อมเสริมผู้เรียนที่ต่ำกว่าเกณฑ์เป็นรายบุคคล',
+              tag: 'O (Operations - สมรรถนะผู้เรียน)',
+              impact: 5,
+              prob: 4
+            });
+          }
+        }
+
+        if (data.majorMatchPct !== null) {
+          if (data.majorMatchPct >= 80) {
+            strengths.push({
+              text: 'ครูผู้สอนมีความเชี่ยวชาญตรงตามสาขาวิชาเอกสูงถึงร้อยละ ' + formatDec(data.majorMatchPct, 1),
+              tag: 'P (People - บุคลากร)',
+              impact: 4,
+              prob: 4
+            });
+          } else if (data.majorMatchPct < 70) {
+            weaknesses.push({
+              text: 'สัดส่วนครูสอนตรงวิชาเอกอยู่ที่ร้อยละ ' + formatDec(data.majorMatchPct, 1) + ' จำเป็นต้องนิเทศและพัฒนาสมรรถนะครูที่สอนข้ามกลุ่มสาระฯ',
+              tag: 'P (People - บุคลากร)',
+              impact: 4,
+              prob: 4
+            });
+          }
+        }
+
+        if (data.activeLearningPct !== null) {
+          if (data.activeLearningPct >= 75) {
+            strengths.push({
+              text: 'ครูร้อยละ ' + formatDec(data.activeLearningPct, 1) + ' ขับเคลื่อนการจัดการเรียนรู้เชิงรุก (Active Learning) และใช้สื่อนวัตกรรมในชั้นเรียนจริง',
+              tag: 'I (Innovation - นวัตกรรม)',
+              impact: 5,
+              prob: 4
+            });
+          } else {
+            weaknesses.push({
+              text: 'สัดส่วนการใช้กระบวนการ Active Learning และสื่อนวัตกรรมในห้องเรียนอยู่ที่ร้อยละ ' + formatDec(data.activeLearningPct, 1) + ' ยังต้องขยายผลให้ครอบคลุมทุกกลุ่มสาระฯ',
+              tag: 'I (Innovation - นวัตกรรม)',
+              impact: 5,
+              prob: 4
+            });
+          }
+        }
+
+        if (data.projectCount !== null) {
+          if (data.projectCount > 35) {
+            weaknesses.push({
+              text: 'โครงสร้างแผนเดิมมีโครงการย่อยมากถึง ' + formatMoney(data.projectCount) + ' โครงการ เสี่ยงต่อภาวะโครงการเฟ้อและเพิ่มภาระงานเอกสารซ้ำซ้อนให้ครู',
+              tag: 'O (Operations - ประสิทธิภาพแผน)',
+              impact: 5,
+              prob: 5
+            });
+          } else if (data.projectCount > 0 && data.projectCount <= 20) {
+            strengths.push({
+              text: 'โครงสร้างโครงการเดิมมีความกระชับ (' + formatMoney(data.projectCount) + ' โครงการ) เอื้อต่อการบริหารงบประมาณแบบมุ่งเน้นผลงาน',
+              tag: 'F (Finance - การเงิน)',
+              impact: 4,
+              prob: 4
+            });
+          }
+        }
+
+        if (data.dropoutRate !== null && data.dropoutRate > 1.0) {
+          weaknesses.push({
+            text: 'พบความเสี่ยงผู้เรียนออกกลางคัน/กลุ่มเสี่ยงร้อยละ ' + formatDec(data.dropoutRate, 1) + ' ต้องยกระดับระบบดูแลช่วยเหลือนักเรียนเชิงรุก',
+            tag: 'O (Operations - ระบบดูแลผู้เรียน)',
+            impact: 5,
+            prob: 4
+          });
+        }
+
+        if (hasUniqueness || hasIdentity) {
+          const parts = [];
+          if (hasUniqueness) parts.push('เอกลักษณ์ "' + data.schoolUniqueness + '"');
+          if (hasIdentity) parts.push('อัตลักษณ์ผู้เรียน "' + data.studentIdentity + '"' + (data.identityRate !== null ? ' (บรรลุร้อยละ ' + formatDec(data.identityRate, 1) + ')' : ''));
+          strengths.push({
+            text: 'สถานศึกษามีต้นทุนตัวตนที่ชัดเจนด้าน ' + parts.join(' และ '),
+            tag: 'M (Marketing - เอกลักษณ์และภาพลักษณ์)',
+            impact: 4,
+            prob: 4
+          });
+        }
+
+        // Parse Internal Qualitative Clauses
+        const internalTextBlocks = [
+          { text: data.learnerDetails, fallback: 'O (Operations - คุณภาพผู้เรียน)' },
+          { text: data.teacherDetails, fallback: 'P (People - บุคลากร)' },
+          { text: data.infraDetails, fallback: 'R (Resources - โครงสร้างพื้นฐาน)' },
+          { text: data.financeDetails, fallback: 'F (Finance - การเงิน)' },
+          { text: data.qaPolicyDetails, fallback: 'O (Operations - ประกันคุณภาพ SAR)' }
+        ];
+
+        internalTextBlocks.forEach(function (blk) {
+          extractClauses(blk.text).forEach(function (cl) {
+            const ev = evaluateClausePolarityAndIntensity(cl);
+            const tag = detectPrimoTag(cl, blk.fallback);
+            if (ev.polarity === 'negative') {
+              weaknesses.push({ text: cl, tag: tag, impact: ev.impact, prob: ev.prob });
+            } else if (ev.polarity === 'positive') {
+              strengths.push({ text: cl, tag: tag, impact: ev.impact, prob: ev.prob });
+            } else {
+              if (weaknesses.length <= strengths.length) {
+                weaknesses.push({ text: 'โจทย์พัฒนาจากข้อมูลสถานศึกษา: ' + cl, tag: tag, impact: 3, prob: 4 });
+              } else {
+                strengths.push({ text: 'ศักยภาพพื้นฐานของสถานศึกษา: ' + cl, tag: tag, impact: 3, prob: 4 });
+              }
+            }
+          });
+        });
+
+        // Ensure minimum 2 S and 2 W without inventing fake metrics
+        if (strengths.length < 2) {
+          strengths.push({
+            text: 'สถานศึกษามีวงเงินงบพัฒนาโครงการที่ชัดเจน (' + formatMoney(data.netActionBudget) + ' บาท/ปี) สำหรับจัดสรรตามลำดับความสำคัญ',
+            tag: 'F (Finance - การเงิน)',
+            impact: 4,
+            prob: 4
+          });
+        }
+        if (weaknesses.length < 2) {
+          weaknesses.push({
+            text: 'ต้องจัดระบบเชื่อมโยงแผนปฏิบัติการประจำปีและงบพัฒนา (' + formatMoney(data.netActionBudget) + ' บาท/ปี) ให้วัดผลถึงระดับชั้นเรียนและรายงาน SAR ได้ในชุดข้อมูลเดียว',
+            tag: 'O (Operations - ระบบบริหารแผน)',
+            impact: 4,
+            prob: 3
+          });
+        }
+
+        // 3. External Extraction (STEP: O & T)
+        const opportunities = [];
+        const threats = [];
+
+        extractClauses(data.externalStep).forEach(function (cl) {
+          const ev = evaluateClausePolarityAndIntensity(cl);
+          const tag = detectStepTag(cl);
+          if (ev.polarity === 'negative') {
+            threats.push({ text: cl, tag: tag, impact: ev.impact, prob: ev.prob });
+          } else {
+            opportunities.push({ text: cl, tag: tag, impact: ev.impact, prob: ev.prob });
+          }
+        });
+
+        extractClauses(data.stakeholderVoice).forEach(function (cl) {
+          const ev = evaluateClausePolarityAndIntensity(cl);
+          if (ev.polarity === 'negative') {
+            threats.push({ text: 'ข้อกังวลจากผู้มีส่วนได้ส่วนเสีย: ' + cl, tag: 'S (Social - ผู้มีส่วนได้ส่วนเสีย)', impact: ev.impact, prob: ev.prob });
+          } else {
+            opportunities.push({ text: 'ความคาดหวังและแรงสนับสนุนจากผู้มีส่วนได้ส่วนเสีย: ' + cl, tag: 'S (Social - ผู้มีส่วนได้ส่วนเสีย)', impact: 5, prob: 4 });
+          }
+        });
+
+        if (opportunities.length === 0) {
+          opportunities.push({
+            text: 'กรอบการประกันคุณภาพ สมศ. เอื้อให้สถานศึกษานำแผนพัฒนาคุณภาพฉบับเดียวมาใช้ขับเคลื่อนการจัดการเรียนรู้และรายงานผลได้อย่างคล่องตัว',
+            tag: 'P (Political - นโยบายและมาตรฐาน)',
+            impact: 4,
+            prob: 4
+          });
+        }
+        if (threats.length === 0) {
+          threats.push({
+            text: 'ความผันผวนทางเศรษฐกิจสังคมและการเปลี่ยนแปลงเทคโนโลยีอย่างรวดเร็ว เพิ่มความท้าทายต่อการเตรียมทักษะอนาคตและภูมิคุ้มกันของผู้เรียน',
+            tag: 'E (Economic & Social)',
+            impact: 4,
+            prob: 3
+          });
+        }
+
+        // Sort by raw priority (impact * prob desc) & normalize weights cleanly to exact 1.00
+        function finalizeFactorGroup(items, prefix) {
+          const sorted = items.slice().sort(function (a, b) {
+            return (b.impact * b.prob) - (a.impact * a.prob);
+          });
+          const top = sorted.slice(0, 5);
+          const rawTotal = top.reduce(function (acc, x) { return acc + (x.impact * x.prob); }, 0) || 1;
+          let runningWeight = 0;
+
+          return top.map(function (it, idx) {
+            let w;
+            if (idx < top.length - 1) {
+              w = Math.round(((it.impact * it.prob) / rawTotal) * 100) / 100;
+              runningWeight += w;
+            } else {
+              w = Math.max(0.01, +(1.00 - runningWeight).toFixed(2));
+            }
+            const rating = Math.min(5, Math.max(2, +(((it.impact * 0.6) + (it.prob * 0.4))).toFixed(1)));
+            const weightedScore = +(w * rating).toFixed(2);
+            return {
+              code: prefix + (idx + 1),
+              text: it.text,
+              tag: it.tag,
+              weight: w,
+              impact: it.impact,
+              prob: it.prob,
+              rating: rating,
+              weightedScore: weightedScore
+            };
+          });
+        }
+
+        const sList = finalizeFactorGroup(strengths, 'S');
+        const wList = finalizeFactorGroup(weaknesses, 'W');
+        const oList = finalizeFactorGroup(opportunities, 'O');
+        const tList = finalizeFactorGroup(threats, 'T');
+
+        const sScore = +(sList.reduce(function (a, b) { return a + b.weightedScore; }, 0)).toFixed(2);
+        const wScore = +(wList.reduce(function (a, b) { return a + b.weightedScore; }, 0)).toFixed(2);
+        const oScore = +(oList.reduce(function (a, b) { return a + b.weightedScore; }, 0)).toFixed(2);
+        const tScore = +(tList.reduce(function (a, b) { return a + b.weightedScore; }, 0)).toFixed(2);
+
+        // Differentiated Net IFE & EFE Coordinates (1.00 to 5.00 scale, Midpoint 3.00)
+        const rawSStrength = strengths.reduce(function (a, b) { return a + b.impact * b.prob; }, 0);
+        const rawWStrength = weaknesses.reduce(function (a, b) { return a + b.impact * b.prob; }, 0);
+        const rawOStrength = opportunities.reduce(function (a, b) { return a + b.impact * b.prob; }, 0);
+        const rawTStrength = threats.reduce(function (a, b) { return a + b.impact * b.prob; }, 0);
+
+        const internalBalanceRatio = (rawSStrength - rawWStrength) / Math.max(1, rawSStrength + rawWStrength);
+        const externalBalanceRatio = (rawOStrength - rawTStrength) / Math.max(1, rawOStrength + rawTStrength);
+
+        const internalNet = +Math.max(1.15, Math.min(4.85, 3.00 + (sScore - wScore) * 0.65 + internalBalanceRatio * 1.15)).toFixed(2);
+        const externalNet = +Math.max(1.15, Math.min(4.85, 3.00 + (oScore - tScore) * 0.65 + externalBalanceRatio * 1.15)).toFixed(2);
+
+        let posture = {
+          code: 'SO',
+          name: 'สถานะเชิงรุก (Growth / Aggressive Posture)',
+          desc: 'สถานศึกษามีความพร้อมภายในเหนือกว่าข้อจำกัด และมีโอกาสภายนอกสนับสนุนชัดเจน เหมาะต่อการรุกยกระดับนวัตกรรมการจัดการเรียนรู้และต่อยอดจุดเด่นให้เป็นต้นแบบ'
+        };
+        if (internalNet < 3.00 && externalNet >= 3.00) {
+          posture = {
+            code: 'WO',
+            name: 'สถานะเชิงแก้ไขและพลิกฟื้น (Turnaround / Developmental Posture)',
+            desc: 'บริบทภายนอกและความร่วมมือเปิดกว้าง แต่ภายในยังมีโจทย์ที่ต้องเร่งยกระดับ ควรดึงเครือข่ายภายนอก เทคโนโลยี และงบมุ่งเน้นผลงานเข้ามาแก้จุดอ่อนหลักอย่างตรงจุด'
+          };
+        } else if (internalNet >= 3.00 && externalNet < 3.00) {
+          posture = {
+            code: 'ST',
+            name: 'สถานะเชิงป้องกันและสร้างภูมิคุ้มกัน (Defensive-Strength Posture)',
+            desc: 'สถานศึกษามีต้นทุนบุคลากรและคุณภาพภายในที่แข็งแกร่ง แต่เผชิญความท้าทายจากสภาพแวดล้อมภายนอก จึงควรใช้ความเข้มแข็งภายในสร้างภูมิคุ้มกันและดูแลผู้เรียนเชิงรุก'
+          };
+        } else if (internalNet < 3.00 && externalNet < 3.00) {
+          posture = {
+            code: 'WT',
+            name: 'สถานะเชิงตั้งรับและปฏิรูปประสิทธิภาพ (Consolidation Posture)',
+            desc: 'ต้องเร่งลดภาระงานและยุบรวมโครงการที่ซ้ำซ้อน โฟกัสงบประมาณที่มีจำกัดไปที่ผลสัมฤทธิ์พื้นฐานของผู้เรียนและระบบดูแลช่วยเหลือนักเรียนกลุ่มเสี่ยงเป็นอันดับแรก'
+          };
+        }
+
+        // 4. TOWS Matrix Pairing
+        const s1 = sList[0];
+        const s2 = sList[1] || sList[0];
+        const w1 = wList[0];
+        const w2 = wList[1] || wList[0];
+        const o1 = oList[0];
+        const o2 = oList[1] || oList[0];
+        const t1 = tList[0];
+
+        const tows = {
+          so: [
+            '[' + s1.code + ' + ' + o1.code + '] ต่อยอดจุดแข็งหลักของสถานศึกษาและ' + (hasUniqueness ? 'เอกลักษณ์ "' + data.schoolUniqueness + '"' : 'ศักยภาพครู') + ' ร่วมกับภาคีภายนอก เพื่อยกระดับผลสัมฤทธิ์จากเส้นฐานร้อยละ ' + formatDec(data.scoreY3, 2) + ' สู่เป้าหมายอย่างเป็นรูปธรรม',
+            '[' + s2.code + ' + ' + o2.code + '] พัฒนาหลักสูตรสถานศึกษาและกระบวนการเรียนรู้ Active Learning ให้สอดรับกับบริบทชุมชนและความต้องการของผู้เรียน'
+          ],
+          wo: [
+            '[' + w1.code + ' + ' + o1.code + '] ประสานความร่วมมือทางวิชาการ เทคโนโลยีดิจิทัล และจัดสรรงบพัฒนา (' + formatMoney(data.netActionBudget) + ' บาท/ปี) เพื่อแก้ไขประเด็นจุดอ่อนสำคัญ (' + truncateText(w1.text, 70) + ')',
+            '[' + w2.code + ' + ' + o2.code + '] ปรับปรุงระบบบริหารจัดการและยุบรวมงานเอกสารให้เชื่อมกับรายงานประเมินตนเอง (SAR) โดยตรง เพื่อคืนเวลาเตรียมการสอนให้ครู'
+          ],
+          st: [
+            '[' + s1.code + ' + ' + t1.code + '] ใช้ความเข้มแข็งของครูและการบ่มเพาะ' + (hasIdentity ? 'อัตลักษณ์ "' + data.studentIdentity + '"' : 'ทักษะชีวิตผู้เรียน') + ' สร้างภูมิคุ้มกันรับมือความท้าทายภายนอก (' + truncateText(t1.text, 65) + ')',
+            'สื่อสารผลสัมฤทธิ์และผลงานเชิงประจักษ์ของสถานศึกษาแก่ผู้ปกครองและชุมชนอย่างสม่ำเสมอ เพื่อรักษาความเชื่อมั่นในเขตพื้นที่บริการ'
+          ],
+          wt: [
+            '[' + w1.code + ' + ' + t1.code + '] คัดกรองและยุบรวมโครงการย่อยที่ไม่เชื่อมโยงกับตัวชี้วัดผลลัพธ์ผู้เรียนเข้าสู่งานประจำ พร้อมวางระบบดูแลช่วยเหลือนักเรียนรายบุคคลอย่างรัดกุม'
+          ]
+        };
+
+        // 5. Vision, Mission, Goals & Identity Synthesis
+        const targetYearBE = 2569 + data.horizon;
+        const focusClause = data.annualFocus ? ' มุ่งเน้น' + data.annualFocus : ' ก้าวทันนวัตกรรมและเทคโนโลยี';
+        const synthesizedVision = data.schoolName + ' มุ่งสู่สถานศึกษาคุณภาพมาตรฐานภายในปี พ.ศ. ' + targetYearBE +
+          (hasUniqueness ? ' ที่โดดเด่นด้าน' + data.schoolUniqueness : '') +
+          ' พัฒนาผู้เรียนให้มี' + (hasIdentity ? 'อัตลักษณ์' + data.studentIdentity : 'สมรรถนะสำคัญครบถ้วนตามหลักสูตร') +
+          focusClause + ' บนฐานการบริหารจัดการแบบมีส่วนร่วม';
+
+        const missions = [
+          'ยกระดับหลักสูตรและกระบวนการจัดการเรียนรู้เชิงรุก (Active Learning) บนฐานข้อมูลเชิงประจักษ์ เพื่อพัฒนาผลสัมฤทธิ์และทักษะการคิดวิเคราะห์ของผู้เรียนเต็มตามศักยภาพ',
+          'ส่งเสริมคุณธรรม จริยธรรม ทักษะชีวิต ' + (hasIdentity ? 'และอัตลักษณ์ผู้เรียน "' + data.studentIdentity + '" ' : '') + 'ควบคู่ระบบดูแลช่วยเหลือนักเรียนที่ทั่วถึงและปลอดภัย',
+          'พัฒนาสมรรถนะครูและบุคลากรทางการศึกษาผ่านชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC) พร้อมลดภาระงานซ้ำซ้อนนอกเหนือการสอน',
+          'บริหารจัดการสถานศึกษาตามหลักธรรมาภิบาล มุ่งเน้นผลสัมฤทธิ์ (RBM) พัฒนาสภาพแวดล้อมดิจิทัล' + (hasUniqueness ? ' ชูเอกลักษณ์ "' + data.schoolUniqueness + '"' : '') + ' และผนึกกำลังภาคีเครือข่ายทุกภาคส่วน'
+        ];
+
+        const yearlyStep = data.scoreY3 < 60 ? 3.0 : (data.scoreY3 < 75 ? 2.5 : 2.0);
+        const targetAcademic = Math.min(100, +(data.scoreY3 + (data.horizon * yearlyStep)).toFixed(2));
+
+        const goals = [
+          'ผู้เรียนมีคะแนนเฉลี่ยผลสัมฤทธิ์ทางการเรียนเพิ่มขึ้นจากเส้นฐานร้อยละ ' + formatDec(data.scoreY3, 2) + ' สู่ร้อยละ ' + formatDec(targetAcademic, 2) + ' ภายในระยะ ' + data.horizon + ' ปี และมีสมรรถนะการคิดวิเคราะห์ตามเกณฑ์มาตรฐาน',
+          hasIdentity
+            ? 'ผู้เรียนไม่น้อยกว่าร้อยละ ' + formatDec(Math.min(100, Math.max(90, (data.identityRate || 85) + 5)), 0) + ' มีคุณลักษณะตามอัตลักษณ์ "' + data.studentIdentity + '"' + (hasUniqueness ? ' และสถานศึกษาเป็นที่ยอมรับในเอกลักษณ์ "' + data.schoolUniqueness + '"' : '')
+            : 'ผู้เรียนไม่น้อยกว่าร้อยละ 90 มีคุณลักษณะอันพึงประสงค์ ทักษะชีวิต และสมรรถนะสำคัญตามเกณฑ์สถานศึกษา',
+          'ครูและบุคลากรร้อยละ ' + formatDec(Math.min(100, Math.max(85, (data.activeLearningPct || 70) + 15)), 0) + ' จัดการเรียนรู้เชิงรุก (Active Learning) และนำสื่อนวัตกรรมมาแก้ปัญหาผู้เรียนในชั้นเรียนได้จริง',
+          'สถานศึกษามีระบบบริหารแผนและงบประมาณมุ่งเน้นผลงาน (' + sizeInfo.tier + ') ที่เชื่อมโยงกับมาตรฐานการประกันคุณภาพภายในและ สมศ. ทั้ง 3 มาตรฐานอย่างสมบูรณ์'
+        ];
+
+        // 6. Dynamic Performance-Based Budget Shares across 4 BSC Perspectives
+        let p1 = 40;
+        let p2 = 25;
+        let p3 = 17;
+        let p4 = 18;
+
+        if (data.scoreY3 < 58) {
+          p1 += 5; p4 -= 3; p2 -= 2;
+        }
+        if ((data.majorMatchPct !== null && data.majorMatchPct < 70) || (data.activeLearningPct !== null && data.activeLearningPct < 60)) {
+          p3 += 4; p2 -= 2; p4 -= 2;
+        }
+        if (data.infraDetails && /ชำรุด|ขาด|อินเทอร์เน็ต|คอมพิวเตอร์/.test(data.infraDetails)) {
+          p4 += 4; p1 -= 2; p2 -= 2;
+        }
+        p4 = 100 - (p1 + p2 + p3);
+
+        const b1 = Math.round(data.netActionBudget * (p1 / 100));
+        const b2 = Math.round(data.netActionBudget * (p2 / 100));
+        const b3 = Math.round(data.netActionBudget * (p3 / 100));
+        const b4 = Math.max(0, data.netActionBudget - (b1 + b2 + b3));
+
+        const bscStrategies = [
+          {
+            id: 'STRAT-1',
+            perspective: 'มิติที่ 1: คุณภาพและผลลัพธ์ผู้เรียน (Learner Outcomes)',
+            title: 'ยุทธศาสตร์ที่ 1 ยกระดับผลสัมฤทธิ์วิชาการ สมรรถนะสำคัญ และคุณลักษณะผู้เรียน',
+            onesqa: 'มาตรฐาน สมศ. ด้านผลลัพธ์ของการเรียนรู้',
+            budget: b1,
+            pct: p1,
+            rbmInput: 'ข้อมูลเส้นฐานผู้เรียนรายบุคคล, สื่อวัดและประเมินผล, งบพัฒนา ' + formatMoney(b1) + ' บาท',
+            rbmActivity: 'คัดกรองผู้เรียนรายบุคคล จัดสอนซ่อมเสริม/ต่อยอดตามศักยภาพ และจัดกิจกรรมพัฒนา' + (hasIdentity ? 'อัตลักษณ์ "' + data.studentIdentity + '"' : 'สมรรถนะผู้เรียน'),
+            rbmOutput: 'ผู้เรียนทุกกลุ่มเป้าหมายได้รับการพัฒนาตามแผนรายบุคคลครบถ้วน',
+            rbmOutcome: 'ผลสัมฤทธิ์เฉลี่ยขยับจากร้อยละ ' + formatDec(data.scoreY3, 2) + ' สู่ร้อยละ ' + formatDec(targetAcademic, 2) + ' และคะแนนทักษะการคิดวิเคราะห์ของผู้เรียนดีขึ้นจริง'
+          },
+          {
+            id: 'STRAT-2',
+            perspective: 'มิติที่ 2: กระบวนการจัดการเรียนรู้และบริหารแผน (Internal Processes)',
+            title: 'ยุทธศาสตร์ที่ 2 ปฏิรูปชั้นเรียน Active Learning และบูรณาการแผนเดียวเชื่อมระบบประกันคุณภาพ',
+            onesqa: 'มาตรฐาน สมศ. ด้านกระบวนการจัดการเรียนรู้ที่เน้นผู้เรียนเป็นสำคัญ',
+            budget: b2,
+            pct: p2,
+            rbmInput: 'หลักสูตรสถานศึกษา, คลังหน่วยการเรียนรู้, ระบบข้อมูลสารสนเทศ, งบพัฒนา ' + formatMoney(b2) + ' บาท',
+            rbmActivity: 'ออกแบบหน่วยการเรียนรู้ Active Learning ยุบรวมโครงการย่อยที่ซ้ำซ้อนเข้าสู่งานประจำ และผูกตัวชี้วัดเข้ากับรายงาน SAR',
+            rbmOutput: 'หน่วยการเรียนรู้บูรณาการและแผนปฏิบัติการฉบับเดียวที่ใช้ได้ทั้งโรงเรียน (' + sizeInfo.tier + ')',
+            rbmOutcome: 'ภาระงานเอกสารซ้ำซ้อนของครูยุบลง และห้องเรียนเปลี่ยนสู่การเรียนรู้จากการลงมือปฏิบัติจริง'
+          },
+          {
+            id: 'STRAT-3',
+            perspective: 'มิติที่ 3: การพัฒนาครูและบุคลากร (Learning & Growth)',
+            title: 'ยุทธศาสตร์ที่ 3 พัฒนาสมรรถนะครูมืออาชีพด้วยกระบวนการ PLC และการนิเทศกัลยาณมิตร',
+            onesqa: 'มาตรฐาน สมศ. ด้านการบริหารจัดการสถานศึกษา (คุณภาพครู)',
+            budget: b3,
+            pct: p3,
+            rbmInput: 'ทีมวิชาการ, เครือข่ายศึกษานิเทศก์/สถาบันอุดมศึกษา, งบพัฒนา ' + formatMoney(b3) + ' บาท',
+            rbmActivity: 'ขับเคลื่อนวงจร PLC รายภาคเรียนเพื่อแก้ปัญหาการเรียนรู้เฉพาะจุด และอบรมเชิงปฏิบัติการสื่อนวัตกรรม',
+            rbmOutput: 'นวัตกรรมแก้ปัญหาการเรียนรู้ในชั้นเรียนที่ผ่านการแลกเปลี่ยนเรียนรู้ PLC',
+            rbmOutcome: 'ครูนำสื่อนวัตกรรมไปใช้สอนจริงในห้องเรียน และแก้ปัญหาผู้เรียนกลุ่มอ่อนได้อย่างตรงจุด'
+          },
+          {
+            id: 'STRAT-4',
+            perspective: 'มิติที่ 4: ทรัพยากร ดิจิทัล และเครือข่ายร่วมพัฒนา (Resources & SBM)',
+            title: 'ยุทธศาสตร์ที่ 4 พัฒนาสภาพแวดล้อมดิจิทัล แหล่งเรียนรู้ และการบริหารงบมุ่งเน้นผลงานร่วมกับชุมชน',
+            onesqa: 'มาตรฐาน สมศ. ด้านการบริหารจัดการสถานศึกษาและการมีส่วนร่วม',
+            budget: b4,
+            pct: p4,
+            rbmInput: 'โครงสร้างพื้นฐาน/ระบบ IT, คณะกรรมการสถานศึกษาและผู้ปกครอง, งบพัฒนา ' + formatMoney(b4) + ' บาท',
+            rbmActivity: 'ดูแลความพร้อมระบบเครือข่ายและแหล่งเรียนรู้ ' + (hasUniqueness ? 'พัฒนาพื้นที่เอกลักษณ์ "' + data.schoolUniqueness + '" ' : '') + 'และกำกับงบตามผลลัพธ์',
+            rbmOutput: 'สภาพแวดล้อมและโครงสร้างพื้นฐานที่เอื้อต่อการเรียนรู้ปลอดภัยและทันสมัย',
+            rbmOutcome: 'ผู้เรียนเข้าถึงแหล่งเรียนรู้ได้อย่างทั่วถึง และผู้มีส่วนได้ส่วนเสียร่วมสนับสนุนการพัฒนาโรงเรียนอย่างต่อเนื่อง'
+          }
+        ];
+
+        // 7. Hybrid KPIs & Short-term OKRs
+        const y1Target = Math.min(100, +(data.scoreY3 + yearlyStep).toFixed(2));
+        const y2Target = Math.min(100, +(data.scoreY3 + yearlyStep * 2).toFixed(2));
+
+        const kpis = [
+          {
+            code: 'KPI-1',
+            metric: 'ร้อยละคะแนนเฉลี่ยผลสัมฤทธิ์ทางการเรียน / ผลการทดสอบมาตรฐานของผู้เรียน',
+            baseline: formatDec(data.scoreY3, 2) + '%',
+            y1: formatDec(y1Target, 2) + '%',
+            y2: formatDec(y2Target, 2) + '%',
+            y3: formatDec(targetAcademic, 2) + '%',
+            link: 'ยุทธศาสตร์ที่ 1 · สมศ. ม.1'
+          },
+          {
+            code: 'KPI-2',
+            metric: hasIdentity
+              ? 'ร้อยละของผู้เรียนที่ผ่านเกณฑ์การประเมินอัตลักษณ์ "' + data.studentIdentity + '" ระดับดีขึ้นไป'
+              : 'ร้อยละของผู้เรียนที่มีสมรรถนะสำคัญและคุณลักษณะอันพึงประสงค์ระดับดีขึ้นไป',
+            baseline: data.identityRate !== null ? formatDec(data.identityRate, 1) + '%' : 'สำรวจปีฐาน (ปีที่ 1)',
+            y1: formatDec(Math.min(100, (data.identityRate || 82) + 3), 1) + '%',
+            y2: formatDec(Math.min(100, (data.identityRate || 82) + 6), 1) + '%',
+            y3: formatDec(Math.min(100, (data.identityRate || 82) + (data.horizon * 3)), 1) + '%',
+            link: 'ยุทธศาสตร์ที่ 1 · ตัวตนผู้เรียน'
+          },
+          {
+            code: 'KPI-3',
+            metric: 'ร้อยละของครูที่จัดการเรียนรู้เชิงรุก (Active Learning) และวัดผลลัพธ์ระดับชั้นเรียนจริง',
+            baseline: data.activeLearningPct !== null ? formatDec(data.activeLearningPct, 1) + '%' : 'สำรวจปีฐาน (ปีที่ 1)',
+            y1: formatDec(Math.min(100, (data.activeLearningPct || 65) + 7), 1) + '%',
+            y2: formatDec(Math.min(100, (data.activeLearningPct || 65) + 14), 1) + '%',
+            y3: formatDec(Math.min(100, (data.activeLearningPct || 65) + (data.horizon * 7)), 1) + '%',
+            link: 'ยุทธศาสตร์ที่ 2–3 · สมศ. ม.3'
+          },
+          {
+            code: 'KPI-4',
+            metric: 'ร้อยละของโครงการในแผนปฏิบัติการที่บรรลุตัวชี้วัดผลลัพธ์ผู้เรียนภายใต้งบมุ่งเน้นผลงาน',
+            baseline: data.projectCount !== null ? 'เดิม ' + formatMoney(data.projectCount) + ' โครงการ' : 'ทบทวนโครงการปีฐาน',
+            y1: '85.0%',
+            y2: '90.0%',
+            y3: formatDec(Math.min(100, 80 + data.horizon * 5), 1) + '%',
+            link: 'ยุทธศาสตร์ที่ 4 · สมศ. ม.2'
+          }
+        ];
+
+        const okrs = [
+          {
+            objective: 'O1: ยกระดับผลสัมฤทธิ์และลดช่องว่างการเรียนรู้ของผู้เรียนให้เห็นผลชัดเจนรายภาคเรียน',
+            krs: [
+              'KR1.1: ขยับคะแนนเฉลี่ยวิชาหลักจากเส้นฐาน ' + formatDec(data.scoreY3, 2) + '% เพิ่มขึ้นอย่างน้อย ' + formatDec(yearlyStep / 2, 2) + ' จุดเปอร์เซ็นต์ต่อภาคเรียน',
+              'KR1.2: ผู้เรียนกลุ่มอ่อน/กลุ่มเสี่ยงได้รับการสอนซ่อมเสริมรายบุคคลครบ 100% และอัตราออกกลางคันเป็นศูนย์'
+            ]
+          },
+          {
+            objective: 'O2: ขับเคลื่อนนวัตกรรมห้องเรียน Active Learning ควบคู่การลดภาระงานเอกสารของครู',
+            krs: [
+              'KR2.1: ทุกกลุ่มสาระการเรียนรู้มีนวัตกรรมการสอนจากวง PLC อย่างน้อย 1 ชิ้นต่อภาคเรียนที่ส่งผลให้คะแนนคิดวิเคราะห์ผู้เรียนเพิ่มขึ้นจริง',
+              'KR2.2: คัดกรองและยุบรวมโครงการย่อยที่ไม่เชื่อมโยงกับ KPI/OKRs หลักเข้าสู่งานประจำ เพื่อคืนเวลาเตรียมการสอนให้ครู'
+            ]
+          },
+          {
+            objective: hasUniqueness
+              ? 'O3: ขยายผลเอกลักษณ์ "' + data.schoolUniqueness + '" และความร่วมมือกับผู้ปกครองและชุมชน'
+              : 'O3: เสริมสร้างความเชื่อมั่นและการมีส่วนร่วมของผู้ปกครอง คณะกรรมการสถานศึกษา และชุมชน',
+            krs: [
+              'KR3.1: จัดกิจกรรมเปิดบ้านวิชาการหรือเวทีสะท้อนผลลัพธ์ผู้เรียนร่วมกับผู้ปกครองและชุมชนอย่างน้อยภาคเรียนละ 1 ครั้ง',
+              'KR3.2: ผลการประเมินความเชื่อมั่นและการมีส่วนร่วมของผู้มีส่วนได้ส่วนเสียไม่ต่ำกว่าร้อยละ 90'
+            ]
+          }
+        ];
+
+        return {
+          data: data,
+          sizeInfo: sizeInfo,
+          hasUniqueness: hasUniqueness,
+          hasIdentity: hasIdentity,
+          uniquenessLabel: uniquenessLabel,
+          identityLabel: identityLabel,
+          stRatio: stRatio,
+          trendDirection: trendDirection,
+          sList: sList,
+          wList: wList,
+          oList: oList,
+          tList: tList,
+          sScore: sScore,
+          wScore: wScore,
+          oScore: oScore,
+          tScore: tScore,
+          internalNet: internalNet,
+          externalNet: externalNet,
+          posture: posture,
+          tows: tows,
+          vision: synthesizedVision,
+          missions: missions,
+          goals: goals,
+          coreValuesFinal: data.coreValues || 'มุ่งผลลัพธ์ผู้เรียน · บริหารด้วยข้อมูลจริง · ร่วมมือเป็นทีม · โปร่งใสตรวจสอบได้',
+          bscStrategies: bscStrategies,
+          kpis: kpis,
+          okrs: okrs
+        };
+      }
+
+      // Modal Progress Helper
+      function setModalProgress(pct, stageIdx, stageLabel) {
+        progressBarFill.style.width = pct + '%';
+        progressPctNum.textContent = Math.round(pct) + '%';
+        if (stageLabel) {
+          modalStageText.textContent = stageLabel;
+        }
+        stageItems.forEach(function (li, idx) {
+          li.classList.remove('active', 'done');
+          const bullet = li.querySelector('.stage-bullet');
+          if (idx < stageIdx) {
+            li.classList.add('done');
+            bullet.textContent = '✓';
+          } else if (idx === stageIdx) {
+            li.classList.add('active');
+            bullet.textContent = String(idx + 1);
+          } else {
+            bullet.textContent = String(idx + 1);
+          }
+        });
+      }
+
+      function waitMs(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      // Form Submission
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const missingLabels = [];
+        let firstInvalidEl = null;
+
+        requiredFields.forEach(function (spec) {
+          const ok = validateSingleField(spec);
+          if (!ok) {
+            missingLabels.push(spec.label);
+            if (!firstInvalidEl) {
+              firstInvalidEl = document.getElementById(spec.id);
+            }
+          }
+        });
+
+        // Also check optional numeric fields ONLY if filled with out-of-range values
+        optionalNumericFields.forEach(function (opt) {
+          const el = document.getElementById(opt.id);
+          if (!el) return;
+          const raw = el.value.trim();
+          if (raw !== '') {
+            const v = parseFloat(raw);
+            const ok = !isNaN(v) && v >= opt.min && v <= opt.max;
+            el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+            if (!ok) {
+              missingLabels.push('ค่าตัวเลขไม่ถูกต้องในช่อง ' + opt.label);
+              if (!firstInvalidEl) firstInvalidEl = el;
+            }
+          } else {
+            el.removeAttribute('aria-invalid');
+          }
+        });
+
+        if (missingLabels.length > 0) {
+          validationBanner.innerHTML = '<strong>ไม่สามารถประมวลผลได้ กรุณาตรวจสอบข้อมูลจำเป็น (' + missingLabels.length + ' รายการ):</strong> ' + missingLabels.join(', ');
+          validationBanner.classList.add('visible');
+          if (firstInvalidEl) {
+            firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstInvalidEl.focus();
+          }
+          return;
+        }
+
+        validationBanner.classList.remove('visible');
+        const formData = collectFormData();
+
+        // Run Modal Progress Sequence
+        analysisModal.classList.add('open');
+        setModalProgress(10, 0, 'กำลังตรวจสอบตัวเลขเส้นฐาน (Baseline) และขนาดสถานศึกษา...');
+        await waitMs(320);
+
+        setModalProgress(28, 1, 'กำลังสกัดปัจจัยภายใน (PRIMO-F) และภายนอก (STEP)...');
+        const computed = runCoreStrategicEngine(formData);
+        await waitMs(340);
+
+        setModalProgress(50, 2, 'กำลังคำนวณน้ำหนักคะแนน IFE / EFE และพิกัดสถานภาพองค์กร...');
+        await waitMs(320);
+
+        setModalProgress(72, 3, 'กำลังจับคู่ทางเลือกกลยุทธ์ TOWS Matrix ทั้ง 4 มิติ...');
+        await waitMs(320);
+
+        setModalProgress(90, 4, 'กำลังสังเคราะห์วิสัยทัศน์ เป้าประสงค์ แผนที่ BSC และห่วงโซ่ RBM / OKRs...');
+        renderSpiderMindMap(computed);
+        renderStrategicSummary(computed);
+        await waitMs(340);
+
+        setModalProgress(100, 6, 'ประมวลผลเสร็จสมบูรณ์ กำลังเปิดผังการวิเคราะห์และเอกสารสรุป...');
+        analysisResult = computed;
+        await waitMs(400);
+
+        analysisModal.classList.remove('open');
+
+        [tabBtnDiagram, tabBtnSummary].forEach(function (btn) {
+          if (btn.classList.contains('hidden-tab')) {
+            btn.classList.remove('hidden-tab');
+            btn.classList.add('revealed-tab');
+          }
+        });
+        switchTab('diagram');
+      });
+
+      // ==================== RENDER TAB 2: SPIDER / MIND MAP DIAGRAM ====================
+      function buildMindMapData(res) {
+        const d = res.data;
+        const cx = 500;
+        const cy = 360;
+
+        const nodes = [
+          {
+            id: 'hub',
+            x: cx,
+            y: cy,
+            r: 54,
+            type: 'hub',
+            color: '#0f172a',
+            label: 'แกนแผนกลยุทธ์',
+            sub: truncateText(d.schoolName, 16),
+            category: 'ศูนย์กลางระบบบูรณาการ (' + res.sizeInfo.tier + ')',
+            title: 'แกนกลางวิเคราะห์แผนกลยุทธ์: ' + d.schoolName,
+            what: 'เชื่อมโยงข้อมูลเชิงประจักษ์ของสถานศึกษาเข้าสู่กระบวนการวิเคราะห์ SWOT, IFE/EFE, TOWS Matrix, ทิศทางองค์กร และแผนปฏิบัติการ BSC + RBM + OKRs',
+            inputs: [
+              'นักเรียน ' + formatMoney(d.studentCount) + ' คน · ครู ' + formatMoney(d.teacherCount) + ' คน (สัดส่วน ' + formatDec(res.stRatio, 1) + ' : 1)',
+              'เส้นฐานผลสัมฤทธิ์ปีล่าสุด ร้อยละ ' + formatDec(d.scoreY3, 2),
+              'วงเงินงบพัฒนาสุทธิ ' + formatMoney(d.netActionBudget) + ' บาท/ปี'
+            ],
+            outputs: [
+              'สถานภาพองค์กร: ' + res.posture.name,
+              'ยุทธศาสตร์หลัก 4 มิติ เชื่อม 3 มาตรฐาน สมศ. พร้อมตัวชี้วัด KPI และ OKRs'
+            ],
+            links: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6']
+          },
+          {
+            id: 'b1',
+            x: 500, y: 155, w: 164, h: 48, type: 'branch', color: '#1d4ed8',
+            label: '1. ข้อมูลเส้นฐานตั้งต้น', sub: 'Evidence & Baseline',
+            category: 'ข้อมูลขาเข้าเชิงประจักษ์',
+            title: 'การตรวจสอบข้อมูลพื้นฐานและตัวเลขเส้นฐาน (Baseline Audit)',
+            what: 'คำนวณสัดส่วนอัตรากำลัง ขนาดสถานศึกษา แนวโน้มผลสัมฤทธิ์ และกรอบงบประมาณพัฒนา เพื่อใช้เป็นหลักฐานอ้างอิงตลอดทั้งเล่มแผน',
+            inputs: [
+              'ผลสัมฤทธิ์ปีล่าสุด ' + formatDec(d.scoreY3, 2) + '% (' + res.trendDirection + ')',
+              'อัตรากำลังครู ' + formatMoney(d.teacherCount) + ' คน · งบพัฒนา ' + formatMoney(d.netActionBudget) + ' บาท/ปี'
+            ],
+            outputs: [
+              'ข้อมูลบทที่ 1 ของเล่มแผนกลยุทธ์ และค่าเส้นฐานของ KPI / OKRs',
+              'รูปแบบการบริหารแผนตามบริบท ' + res.sizeInfo.tier
+            ],
+            links: ['hub', 'b1_1', 'b1_2', 'b1_3', 'b2', 'b6']
+          },
+          {
+            id: 'b2',
+            x: 745, y: 235, w: 166, h: 48, type: 'branch', color: '#15803d',
+            label: '2. สกัดปัจจัย SWOT', sub: 'กรอบ PRIMO-F & STEP',
+            category: 'การวิเคราะห์สภาพแวดล้อม',
+            title: 'การจำแนกปัจจัยภายใน (PRIMO-F) และภายนอก (STEP)',
+            what: 'สกัดจุดแข็ง (S) และจุดอ่อน (W) ภายในสถานศึกษาคู่กับโอกาส (O) และอุปสรรค (T) จากสภาพแวดล้อมภายนอก',
+            inputs: [
+              'ข้อมูลคุณภาพผู้เรียน บุคลากร โครงสร้างพื้นฐาน การเงิน และ SAR',
+              'ข้อมูลบริบทภายนอกและเสียงสะท้อนผู้มีส่วนได้ส่วนเสีย'
+            ],
+            outputs: [
+              'จุดแข็ง ' + res.sList.length + ' ข้อ · จุดอ่อน ' + res.wList.length + ' ข้อ',
+              'โอกาส ' + res.oList.length + ' ข้อ · อุปสรรค ' + res.tList.length + ' ข้อ'
+            ],
+            links: ['hub', 'b1', 'b2_1', 'b2_2', 'b3', 'b4']
+          },
+          {
+            id: 'b3',
+            x: 745, y: 475, w: 170, h: 48, type: 'branch', color: '#b45309',
+            label: '3. ถ่วงน้ำหนัก & TOWS', sub: 'IFE/EFE & จับคู่กลยุทธ์',
+            category: 'การจัดลำดับและจับคู่กลยุทธ์',
+            title: 'การคำนวณคะแนนถ่วงน้ำหนัก IFE/EFE และตาราง TOWS Matrix',
+            what: 'ถ่วงน้ำหนักความสำคัญของแต่ละปัจจัยเพื่อหาพิกัดสถานภาพองค์กรบนกราฟ 4 จตุภาค และจับคู่ทางเลือกกลยุทธ์ SO, WO, ST, WT',
+            inputs: [
+              'คะแนนภายในสุทธิ (IFE): ' + formatDec(res.internalNet, 2) + ' / 5.00',
+              'คะแนนภายนอกสุทธิ (EFE): ' + formatDec(res.externalNet, 2) + ' / 5.00'
+            ],
+            outputs: [
+              'ท่าทีหลัก: ' + res.posture.name,
+              'ชุดทางเลือกกลยุทธ์ที่มีรหัสอ้างอิงปัจจัยต้นทางชัดเจน'
+            ],
+            links: ['hub', 'b2', 'b3_1', 'b3_2', 'b4', 'b5']
+          },
+          {
+            id: 'b4',
+            x: 500, y: 565, w: 176, h: 48, type: 'branch', color: '#6d28d9',
+            label: '4. ทิศทางและตัวตนองค์กร', sub: 'Vision · Mission · Goals',
+            category: 'เข็มทิศสถานศึกษา',
+            title: 'การสังเคราะห์เอกลักษณ์ อัตลักษณ์ วิสัยทัศน์ พันธกิจ และเป้าประสงค์',
+            what: 'เชื่อมโยงตัวตนของสถานศึกษาและผลวิเคราะห์ SWOT เข้าสู่วิสัยทัศน์ พันธกิจ และเป้าประสงค์ (Goals) ระยะ ' + d.horizon + ' ปี',
+            inputs: [
+              'เอกลักษณ์: ' + (res.hasUniqueness ? d.schoolUniqueness : 'รอสรุปเพิ่มเติมจากจุดแข็งหลัก'),
+              'อัตลักษณ์ผู้เรียน: ' + (res.hasIdentity ? d.studentIdentity : 'อ้างอิงสมรรถนะสำคัญตามหลักสูตร')
+            ],
+            outputs: [
+              'วิสัยทัศน์ระยะ ' + d.horizon + ' ปี พันธกิจ 4 ข้อ และเป้าประสงค์ 4 ข้อ'
+            ],
+            links: ['hub', 'b2', 'b3', 'b4_1', 'b4_2', 'b5']
+          },
+          {
+            id: 'b5',
+            x: 255, y: 475, w: 172, h: 48, type: 'branch', color: '#0f766e',
+            label: '5. แผนที่กลยุทธ์ BSC', sub: '4 มิติ เชื่อมเกณฑ์ สมศ.',
+            category: 'โครงสร้างยุทธศาสตร์หลัก',
+            title: 'แผนที่กลยุทธ์ Balanced Scorecard (4 มิติ) เชื่อมมาตรฐาน สมศ.',
+            what: 'จัดวางประเด็นยุทธศาสตร์ให้สมดุลครบทั้งด้านผู้เรียน กระบวนการจัดการเรียนรู้ ครู และทรัพยากร พร้อมผูกกับ 3 มาตรฐาน สมศ.',
+            inputs: [
+              'ทางเลือกกลยุทธ์จาก TOWS Matrix และเป้าประสงค์ทั้ง 4 ข้อ'
+            ],
+            outputs: [
+              'ยุทธศาสตร์หลัก 4 ด้านที่รองรับการประกันคุณภาพภายในและภายนอกในแผนเดียว'
+            ],
+            links: ['hub', 'b3', 'b4', 'b5_1', 'b5_2', 'b6']
+          },
+          {
+            id: 'b6',
+            x: 255, y: 235, w: 174, h: 48, type: 'branch', color: '#be123c',
+            label: '6. RBM · KPI/OKRs · งบ', sub: 'Action Plan & PDCA',
+            category: 'การแปลงแผนสู่การปฏิบัติ',
+            title: 'ห่วงโซ่ผลลัพธ์ RBM ตัวชี้วัดคู่ขนาน KPI/OKRs และงบมุ่งเน้นผลงาน',
+            what: 'แปลงยุทธศาสตร์สู่ห่วงโซ่ผลลัพธ์ที่วัดถึงตัวผู้เรียนจริง จัดสรรงบตามน้ำหนักปัญหา และวางวงจรติดตาม PDCA รายภาคเรียน',
+            inputs: [
+              'เส้นฐานผลสัมฤทธิ์ ' + formatDec(d.scoreY3, 2) + '% และงบพัฒนา ' + formatMoney(d.netActionBudget) + ' บาท/ปี'
+            ],
+            outputs: [
+              'ตาราง RBM 4 ยุทธศาสตร์, KPI รายปี 4 ข้อ, OKRs รายภาคเรียน 3 ข้อ และปฏิทิน PDCA'
+            ],
+            links: ['hub', 'b1', 'b5', 'b6_1', 'b6_2', 'b6_3']
+          },
+
+          // Outer Sub-nodes
+          {
+            id: 'b1_1', x: 350, y: 58, w: 138, h: 36, type: 'leaf', color: '#1d4ed8',
+            label: 'เส้นฐานผู้เรียน 3 ปี', sub: '',
+            category: 'ข้อมูลต้นน้ำ',
+            title: 'การวิเคราะห์เส้นฐานและแนวโน้มผลสัมฤทธิ์ผู้เรียน',
+            what: 'ตรวจสอบระดับผลสัมฤทธิ์ปัจจุบันและทิศทางการเปลี่ยนแปลงเพื่อกำหนดค่าเป้าหมายที่เป็นไปได้จริง',
+            inputs: ['ผลสัมฤทธิ์ปีล่าสุด: ' + formatDec(d.scoreY3, 2) + '%'],
+            outputs: ['เป้าหมายปลายแผน: ' + res.kpis[0].y3],
+            links: ['b1', 'b6_1']
+          },
+          {
+            id: 'b1_2', x: 500, y: 42, w: 140, h: 36, type: 'leaf', color: '#1d4ed8',
+            label: 'อัตรากำลัง & งบจริง', sub: '',
+            category: 'ข้อมูลต้นน้ำ',
+            title: 'การวิเคราะห์สัดส่วนนักเรียนต่อครูและเพดานงบพัฒนา',
+            what: 'ประเมินขีดความสามารถในการดูแลผู้เรียนและกรอบวงเงินที่ใช้ทำโครงการได้จริงหลังหักรายจ่ายประจำ',
+            inputs: ['สัดส่วน นร.:ครู = ' + formatDec(res.stRatio, 1) + ':1 · งบสุทธิ ' + formatMoney(d.netActionBudget) + ' บาท'],
+            outputs: ['สัดส่วนการจัดสรรงบประมาณในบทที่ 4'],
+            links: ['b1', 'b2_1', 'b6_2']
+          },
+          {
+            id: 'b1_3', x: 650, y: 58, w: 142, h: 36, type: 'leaf', color: '#1d4ed8',
+            label: 'SAR & เสียงชุมชน', sub: '',
+            category: 'ข้อมูลต้นน้ำ',
+            title: 'การรวบรวมข้อเสนอแนะ SAR/สมศ. และเสียงสะท้อนชุมชน',
+            what: 'นำผลการประเมินคุณภาพและความต้องการของผู้มีส่วนได้ส่วนเสียมาตั้งเป็นโจทย์พัฒนา',
+            inputs: [
+              d.qaPolicyDetails ? truncateText(d.qaPolicyDetails, 75) : 'เชื่อมกรอบมาตรฐาน สมศ. 3 ด้าน',
+              truncateText(d.externalStep, 75)
+            ],
+            outputs: ['ประเด็นความท้าทายเชิงกลยุทธ์ที่สอดคล้องบริบทจริง'],
+            links: ['b1', 'b2_2', 'b5_2']
+          },
+          {
+            id: 'b2_1', x: 905, y: 155, w: 144, h: 38, type: 'leaf', color: '#15803d',
+            label: 'ภายใน PRIMO-F (S/W)', sub: '',
+            category: 'การวิเคราะห์ภายใน',
+            title: 'ปัจจัยภายในตามกรอบ PRIMO-F (จุดแข็ง & จุดอ่อน)',
+            what: 'ประเมินสมรรถนะภายในด้านบุคลากร ทรัพยากร นวัตกรรม ภาพลักษณ์ การดำเนินงาน และการเงิน',
+            inputs: ['S1: ' + truncateText(res.sList[0].text, 68)],
+            outputs: ['W1: ' + truncateText(res.wList[0].text, 68)],
+            links: ['b2', 'b1_2', 'b3_1']
+          },
+          {
+            id: 'b2_2', x: 915, y: 275, w: 144, h: 38, type: 'leaf', color: '#1d4ed8',
+            label: 'ภายนอก STEP (O/T)', sub: '',
+            category: 'การวิเคราะห์ภายนอก',
+            title: 'ปัจจัยภายนอกตามกรอบ STEP (โอกาส & อุปสรรค)',
+            what: 'วิเคราะห์ผลกระทบด้านสังคมประชากร เทคโนโลยี เศรษฐกิจ และนโยบายต่อสถานศึกษา',
+            inputs: ['O1: ' + truncateText(res.oList[0].text, 68)],
+            outputs: ['T1: ' + truncateText(res.tList[0].text, 68)],
+            links: ['b2', 'b1_3', 'b3_1']
+          },
+          {
+            id: 'b3_1', x: 915, y: 425, w: 148, h: 38, type: 'leaf', color: '#b45309',
+            label: 'กราฟสถานภาพ IFE/EFE', sub: '',
+            category: 'ตำแหน่งเชิงกลยุทธ์',
+            title: 'กราฟจตุภาคตำแหน่งเชิงกลยุทธ์ (IFE / EFE Matrix)',
+            what: 'พล็อตพิกัดคะแนนภายในและภายนอกเพื่อชี้ทิศทางการบริหารที่เหมาะสมที่สุด',
+            inputs: ['พิกัด (IFE = ' + formatDec(res.internalNet, 2) + ', EFE = ' + formatDec(res.externalNet, 2) + ')'],
+            outputs: [res.posture.name],
+            links: ['b3', 'b2_1', 'b2_2', 'b3_2']
+          },
+          {
+            id: 'b3_2', x: 900, y: 550, w: 148, h: 38, type: 'leaf', color: '#b45309',
+            label: 'จับคู่ SO·WO·ST·WT', sub: '',
+            category: 'ทางเลือกกลยุทธ์',
+            title: 'การจับคู่ทางเลือกกลยุทธ์ด้วยตาราง TOWS Matrix',
+            what: 'จับคู่ปัจจัยคะแนนสูงสุดเพื่อสร้างกลยุทธ์เชิงรุก เชิงแก้ไข เชิงป้องกัน และเชิงตั้งรับ',
+            inputs: ['รหัสปัจจัย S, W, O, T ที่ผ่านการถ่วงน้ำหนัก'],
+            outputs: [truncateText(res.tows.so[0], 80)],
+            links: ['b3', 'b3_1', 'b5_1']
+          },
+          {
+            id: 'b4_1', x: 635, y: 668, w: 152, h: 38, type: 'leaf', color: '#6d28d9',
+            label: 'เอกลักษณ์ & อัตลักษณ์', sub: '',
+            category: 'ตัวตนสถานศึกษา',
+            title: 'การผูกเอกลักษณ์สถานศึกษาและอัตลักษณ์ผู้เรียนเข้ากับแผน',
+            what: 'เชื่อมตัวตนของโรงเรียนเข้าสู่เป้าประสงค์และตัวชี้วัด เพื่อไม่ให้ลอยอยู่เฉพาะบทนำเอกสาร',
+            inputs: [
+              'เอกลักษณ์: ' + (res.hasUniqueness ? d.schoolUniqueness : 'รอกำหนดเพิ่มเติม'),
+              'อัตลักษณ์: ' + (res.hasIdentity ? d.studentIdentity : 'สมรรถนะตามหลักสูตร')
+            ],
+            outputs: ['เชื่อมสู่เป้าประสงค์ข้อที่ 2 และตัวชี้วัด KPI-2'],
+            links: ['b4', 'b4_2', 'b6_1']
+          },
+          {
+            id: 'b4_2', x: 365, y: 668, w: 154, h: 38, type: 'leaf', color: '#6d28d9',
+            label: 'Vision · Mission · Goals', sub: '',
+            category: 'ทิศทางหลัก',
+            title: 'วิสัยทัศน์ พันธกิจ และเป้าประสงค์ระยะ ' + d.horizon + ' ปี',
+            what: 'สังเคราะห์ภาพความสำเร็จของสถานศึกษาและแปลงเป็นเป้าประสงค์ที่วัดผลได้',
+            inputs: [d.oldDirection ? 'ทบทวนต่อยอดจากทิศทางเดิมของสถานศึกษา' : 'สังเคราะห์จากบริบทและผล SWOT ปัจจุบัน'],
+            outputs: [res.vision],
+            links: ['b4', 'b4_1', 'b5_1']
+          },
+          {
+            id: 'b5_1', x: 95, y: 550, w: 148, h: 38, type: 'leaf', color: '#0f766e',
+            label: 'BSC 4 มิติสมดุล', sub: '',
+            category: 'แผนที่กลยุทธ์',
+            title: 'แผนที่กลยุทธ์ 4 มิติ (Balanced Scorecard)',
+            what: 'จัดโครงสร้างยุทธศาสตร์ครบทั้งผู้เรียน กระบวนการเรียนรู้ ครู และการบริหารทรัพยากร',
+            inputs: ['ทางเลือกกลยุทธ์ TOWS และเป้าประสงค์ 4 ข้อ'],
+            outputs: ['ประเด็นยุทธศาสตร์หลัก 4 ด้าน'],
+            links: ['b5', 'b3_2', 'b4_2', 'b6_1']
+          },
+          {
+            id: 'b5_2', x: 85, y: 425, w: 148, h: 38, type: 'leaf', color: '#0f766e',
+            label: 'เชื่อม 3 มาตรฐาน สมศ.', sub: '',
+            category: 'ระบบประกันคุณภาพ',
+            title: 'ความเชื่อมโยงยุทธศาสตร์กับ 3 มาตรฐานหลัก สมศ.',
+            what: 'จับคู่ทุกยุทธศาสตร์เข้ากับเกณฑ์ประกันคุณภาพ เพื่อใช้เป็นแผนเดียวรองรับการประเมิน SAR/สมศ.',
+            inputs: ['ผลลัพธ์ผู้เรียน, การบริหารจัดการ, และ Active Learning'],
+            outputs: ['ตารางความสอดคล้องยุทธศาสตร์-มาตรฐานในบทที่ 3'],
+            links: ['b5', 'b1_3', 'b6_3']
+          },
+          {
+            id: 'b6_1', x: 85, y: 275, w: 148, h: 38, type: 'leaf', color: '#be123c',
+            label: 'RBM & KPI / OKRs', sub: '',
+            category: 'ตัวชี้วัดผลลัพธ์',
+            title: 'ห่วงโซ่ผลลัพธ์ RBM และตัวชี้วัดคู่ขนาน KPI + OKRs',
+            what: 'ควบคุมตรรกะแผนให้วัดถึงผลลัพธ์ที่เกิดกับผู้เรียน (Outcome) แทนการวัดเพียงการจัดกิจกรรมสำเร็จ',
+            inputs: ['เส้นฐาน ' + formatDec(d.scoreY3, 2) + '% → เป้าหมายปลายแผน ' + res.kpis[0].y3],
+            outputs: ['KPI รายปี 4 ข้อ และ OKRs รายภาคเรียน 3 ข้อ'],
+            links: ['b6', 'b1_1', 'b4_1', 'b5_1']
+          },
+          {
+            id: 'b6_2', x: 95, y: 155, w: 148, h: 38, type: 'leaf', color: '#be123c',
+            label: 'งบเน้นผลงาน & ยุบงาน', sub: '',
+            category: 'งบประมาณปฏิบัติการ',
+            title: 'การจัดสรรงบประมาณมุ่งเน้นผลงานและคัดกรองโครงการ',
+            what: 'จัดสรรงบพัฒนาตามน้ำหนักปัญหาของโรงเรียน พร้อมคัดกรองยุบรวมโครงการที่ซ้ำซ้อน',
+            inputs: ['งบพัฒนาสุทธิ ' + formatMoney(d.netActionBudget) + ' บาท/ปี'],
+            outputs: [
+              'สัดส่วนงบ ' + res.bscStrategies.map(function (s) { return s.pct + '%'; }).join(' : ')
+            ],
+            links: ['b6', 'b1_2', 'b6_3']
+          },
+          {
+            id: 'b6_3', x: 205, y: 78, w: 144, h: 36, type: 'leaf', color: '#be123c',
+            label: 'วงจร PDCA รายภาคเรียน', sub: '',
+            category: 'การกำกับติดตาม',
+            title: 'กลไกกำกับติดตามวงจร PDCA รายภาคเรียนและเชื่อม SAR',
+            what: 'ทบทวนความก้าวหน้าทุกสิ้นภาคเรียนเพื่อปรับกิจกรรมหรือเกลี่ยงบประมาณได้ทันท่วงที',
+            inputs: ['ผลความก้าวหน้า OKRs รายภาคเรียน และ KPI รายปี'],
+            outputs: ['กลไกบทที่ 5 และข้อมูลรายงานประเมินตนเอง (SAR)'],
+            links: ['b6', 'b5_2', 'b6_2']
+          }
+        ];
+
+        const edgeSet = {};
+        const edges = [];
+        nodes.forEach(function (n) {
+          n.links.forEach(function (targetId) {
+            const key = [n.id, targetId].sort().join('__');
+            if (!edgeSet[key]) {
+              edgeSet[key] = true;
+              const isPrimary = n.id === 'hub' || targetId === 'hub' ||
+                (n.type === 'branch' && targetId.indexOf(n.id + '_') === 0) ||
+                (targetId.length === 2 && n.id.indexOf(targetId + '_') === 0);
+              edges.push({ from: n.id, to: targetId, primary: isPrimary });
+            }
+          });
+        });
+
+        return { nodes: nodes, edges: edges };
+      }
+
+      function renderSpiderMindMap(res) {
+        document.getElementById('diagramEmptyState').style.display = 'none';
+        document.getElementById('diagramContent').style.display = 'block';
+        document.getElementById('diagramSchoolLabel').textContent =
+          res.data.schoolName + ' · ' + res.sizeInfo.tier + ' · ' + res.posture.code;
+
+        const svg = document.getElementById('mindmapSvg');
+        const graph = buildMindMapData(res);
+        const nodeMap = {};
+        graph.nodes.forEach(function (n) { nodeMap[n.id] = n; });
+
+        let html = '<g id="mindmapTransformGroup">';
+        [115, 210, 315, 410].forEach(function (r) {
+          html += '<circle class="web-ring" cx="500" cy="360" r="' + r + '"></circle>';
+        });
+
+        graph.edges.forEach(function (e) {
+          const a = nodeMap[e.from];
+          const b = nodeMap[e.to];
+          if (!a || !b) return;
+          const cls = e.primary ? 'web-spoke' : 'web-crosslink';
+          const mx = (a.x + b.x) / 2;
+          const my = (a.y + b.y) / 2;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const cx = mx - dy * 0.07;
+          const cy = my + dx * 0.07;
+          html += '<path class="' + cls + '" data-from="' + e.from + '" data-to="' + e.to + '" fill="none" d="M ' + a.x + ' ' + a.y + ' Q ' + cx + ' ' + cy + ' ' + b.x + ' ' + b.y + '"></path>';
+        });
+
+        graph.nodes.forEach(function (n) {
+          if (n.type === 'hub') {
+            html += '<g class="mm-node" data-id="' + n.id + '" tabindex="0" role="button" aria-label="' + escapeAttr(n.title) + '">' +
+              '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r + 6) + '" fill="#dbeafe" opacity="0.85"></circle>' +
+              '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + n.color + '" stroke="#1d4ed8" stroke-width="2.5"></circle>' +
+              '<text x="' + n.x + '" y="' + (n.y - 5) + '" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">' + escapeHtml(n.label) + '</text>' +
+              '<text x="' + n.x + '" y="' + (n.y + 13) + '" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="600">' + escapeHtml(n.sub) + '</text>' +
+              '</g>';
+          } else if (n.type === 'branch') {
+            const rx = n.x - n.w / 2;
+            const ry = n.y - n.h / 2;
+            html += '<g class="mm-node" data-id="' + n.id + '" tabindex="0" role="button" aria-label="' + escapeAttr(n.title) + '">' +
+              '<rect x="' + rx + '" y="' + ry + '" width="' + n.w + '" height="' + n.h + '" rx="8" fill="#ffffff" stroke="' + n.color + '" stroke-width="2"></rect>' +
+              '<rect x="' + rx + '" y="' + ry + '" width="6" height="' + n.h + '" rx="3" fill="' + n.color + '"></rect>' +
+              '<text x="' + (n.x + 3) + '" y="' + (n.y - 4) + '" text-anchor="middle" fill="#0f172a" font-size="12.2" font-weight="700">' + escapeHtml(n.label) + '</text>' +
+              '<text x="' + (n.x + 3) + '" y="' + (n.y + 13) + '" text-anchor="middle" fill="#64748b" font-size="10.8">' + escapeHtml(n.sub) + '</text>' +
+              '</g>';
+          } else {
+            const rx = n.x - n.w / 2;
+            const ry = n.y - n.h / 2;
+            html += '<g class="mm-node" data-id="' + n.id + '" tabindex="0" role="button" aria-label="' + escapeAttr(n.title) + '">' +
+              '<rect x="' + rx + '" y="' + ry + '" width="' + n.w + '" height="' + n.h + '" rx="6" fill="#f8fafc" stroke="' + n.color + '" stroke-width="1.5"></rect>' +
+              '<text x="' + n.x + '" y="' + (n.y + 4.5) + '" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="600">' + escapeHtml(n.label) + '</text>' +
+              '</g>';
+          }
+        });
+
+        html += '</g>';
+        svg.innerHTML = html;
+
+        mindmapState.scale = 1;
+        mindmapState.tx = 0;
+        mindmapState.ty = 0;
+        applyMindMapTransform();
+
+        function selectNode(nodeId) {
+          const target = nodeMap[nodeId];
+          if (!target) return;
+          mindmapState.selectedNodeId = nodeId;
+          const connected = {};
+          connected[nodeId] = true;
+          target.links.forEach(function (lid) { connected[lid] = true; });
+
+          svg.querySelectorAll('.mm-node').forEach(function (el) {
+            const id = el.getAttribute('data-id');
+            el.classList.toggle('selected', id === nodeId);
+            el.classList.toggle('dimmed', !connected[id]);
+          });
+
+          svg.querySelectorAll('.web-spoke, .web-crosslink').forEach(function (path) {
+            const f = path.getAttribute('data-from');
+            const t = path.getAttribute('data-to');
+            const direct = f === nodeId || t === nodeId;
+            path.classList.toggle('highlighted', direct);
+            path.classList.toggle('dimmed', !direct);
+          });
+
+          document.getElementById('inspCategory').textContent = target.category;
+          document.getElementById('inspTitle').textContent = target.title;
+          document.getElementById('inspWhat').textContent = target.what;
+          document.getElementById('inspInputs').innerHTML = target.inputs.map(function (i) {
+            return '<li>' + escapeHtml(i) + '</li>';
+          }).join('');
+          document.getElementById('inspOutputs').innerHTML = target.outputs.map(function (o) {
+            return '<li>' + escapeHtml(o) + '</li>';
+          }).join('');
+
+          const linksContainer = document.getElementById('inspLinks');
+          linksContainer.innerHTML = target.links.map(function (lid) {
+            const ln = nodeMap[lid];
+            return ln ? '<button type="button" class="conn-pill" data-jump="' + lid + '">' + escapeHtml(ln.label) + '</button>' : '';
+          }).join('');
+
+          linksContainer.querySelectorAll('.conn-pill').forEach(function (pill) {
+            pill.addEventListener('click', function () {
+              selectNode(pill.getAttribute('data-jump'));
+            });
+          });
+        }
+
+        svg.querySelectorAll('.mm-node').forEach(function (el) {
+          el.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            selectNode(el.getAttribute('data-id'));
+          });
+          el.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              selectNode(el.getAttribute('data-id'));
+            }
+          });
+        });
+
+        selectNode('hub');
+      }
+
+      function applyMindMapTransform() {
+        const g = document.getElementById('mindmapTransformGroup');
+        if (!g) return;
+        g.setAttribute('transform', 'translate(' + mindmapState.tx + ',' + mindmapState.ty + ') scale(' + mindmapState.scale + ')');
+      }
+
+      document.getElementById('zoomInBtn').addEventListener('click', function () {
+        mindmapState.scale = Math.min(2.0, +(mindmapState.scale + 0.18).toFixed(2));
+        applyMindMapTransform();
+      });
+
+      document.getElementById('zoomOutBtn').addEventListener('click', function () {
+        mindmapState.scale = Math.max(0.65, +(mindmapState.scale - 0.18).toFixed(2));
+        applyMindMapTransform();
+      });
+
+      document.getElementById('zoomResetBtn').addEventListener('click', function () {
+        mindmapState.scale = 1;
+        mindmapState.tx = 0;
+        mindmapState.ty = 0;
+        applyMindMapTransform();
+      });
+
+      const viewport = document.getElementById('svgViewport');
+      viewport.addEventListener('pointerdown', function (ev) {
+        if (ev.target.closest('.mm-node')) return;
+        mindmapState.dragging = true;
+        mindmapState.startX = ev.clientX - mindmapState.tx;
+        mindmapState.startY = ev.clientY - mindmapState.ty;
+        viewport.setPointerCapture(ev.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', function (ev) {
+        if (!mindmapState.dragging) return;
+        mindmapState.tx = ev.clientX - mindmapState.startX;
+        mindmapState.ty = ev.clientY - mindmapState.startY;
+        applyMindMapTransform();
+      });
+
+      viewport.addEventListener('pointerup', function () {
+        mindmapState.dragging = false;
+      });
+
+      // ==================== RENDER TAB 3: SUMMARY & PDF EXPORT ====================
+      function renderPositioningSvg(internalNet, externalNet) {
+        const px = 45 + ((internalNet - 1) / 4) * 195;
+        const py = 235 - ((externalNet - 1) / 4) * 195;
+        return '<svg viewBox="0 0 280 272" width="100%" style="max-width:280px; display:block; margin:0 auto;" role="img" aria-label="กราฟตำแหน่งเชิงกลยุทธ์ IFE EFE">' +
+          '<rect x="45" y="40" width="97.5" height="97.5" fill="#eff6ff" stroke="#cbd5e1"></rect>' +
+          '<rect x="142.5" y="40" width="97.5" height="97.5" fill="#f0fdf4" stroke="#cbd5e1"></rect>' +
+          '<rect x="45" y="137.5" width="97.5" height="97.5" fill="#fff1f2" stroke="#cbd5e1"></rect>' +
+          '<rect x="142.5" y="137.5" width="97.5" height="97.5" fill="#fff7ed" stroke="#cbd5e1"></rect>' +
+          '<text x="93" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">WO เชิงแก้ไข</text>' +
+          '<text x="191" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">SO เชิงรุก</text>' +
+          '<text x="93" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">WT เชิงตั้งรับ</text>' +
+          '<text x="191" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">ST เชิงป้องกัน</text>' +
+          '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="13" fill="#1d4ed8" opacity="0.2"></circle>' +
+          '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="6.5" fill="#1e40af" stroke="#ffffff" stroke-width="2"></circle>' +
+          '<text x="142.5" y="260" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">แกนภายใน IFE (' + formatDec(internalNet, 2) + ')</text>' +
+          '<text x="18" y="137.5" text-anchor="middle" font-size="11" fill="#334155" font-weight="600" transform="rotate(-90 18 137.5)">แกนภายนอก EFE (' + formatDec(externalNet, 2) + ')</text>' +
+          '</svg>';
+      }
+
+      function buildPlainTextForCopy(res) {
+        const d = res.data;
+        const ch1 = [
+          'บทที่ 1 ข้อมูลพื้นฐาน บริบทสถานศึกษา และตัวเลขเส้นฐาน (Baseline)',
+          '- สถานศึกษา: ' + d.schoolName + ' (' + d.schoolLevel + ' · ' + res.sizeInfo.tier + ')',
+          '- นักเรียน: ' + formatMoney(d.studentCount) + ' คน | ครูและบุคลากร: ' + formatMoney(d.teacherCount) + ' คน (สัดส่วน ' + formatDec(res.stRatio, 1) + ' : 1)',
+          '- เส้นฐานผลสัมฤทธิ์เฉลี่ยปีล่าสุด: ร้อยละ ' + formatDec(d.scoreY3, 2) + ' (' + res.trendDirection + ')',
+          '- วงเงินงบพัฒนาโครงการสุทธิ: ' + formatMoney(d.netActionBudget) + ' บาท/ปี',
+          '- ประเด็นจาก SAR / สมศ. / นโยบาย: ' + (d.qaPolicyDetails || 'เชื่อมโยงตามกรอบ 3 มาตรฐานหลัก สมศ.')
+        ].join('\n');
+
+        const ch2Swot = [
+          'บทที่ 2 การวิเคราะห์สภาพแวดล้อมถ่วงน้ำหนัก (PRIMO-F & STEP SWOT)',
+          '[จุดแข็ง - Strengths | คะแนนถ่วงน้ำหนักรวม ' + formatDec(res.sScore, 2) + ']',
+          res.sList.map(function (x) { return '  ' + x.code + ' (' + x.tag + ' | น้ำหนัก ' + formatDec(x.weight, 2) + '): ' + x.text; }).join('\n'),
+          '[จุดอ่อน - Weaknesses | คะแนนถ่วงน้ำหนักรวม ' + formatDec(res.wScore, 2) + ']',
+          res.wList.map(function (x) { return '  ' + x.code + ' (' + x.tag + ' | น้ำหนัก ' + formatDec(x.weight, 2) + '): ' + x.text; }).join('\n'),
+          '[โอกาส - Opportunities | คะแนนถ่วงน้ำหนักรวม ' + formatDec(res.oScore, 2) + ']',
+          res.oList.map(function (x) { return '  ' + x.code + ' (' + x.tag + ' | น้ำหนัก ' + formatDec(x.weight, 2) + '): ' + x.text; }).join('\n'),
+          '[อุปสรรค - Threats | คะแนนถ่วงน้ำหนักรวม ' + formatDec(res.tScore, 2) + ']',
+          res.tList.map(function (x) { return '  ' + x.code + ' (' + x.tag + ' | น้ำหนัก ' + formatDec(x.weight, 2) + '): ' + x.text; }).join('\n')
+        ].join('\n');
+
+        const ch2Tows = [
+          'ตำแหน่งเชิงกลยุทธ์ (IFE/EFE) และทางเลือกกลยุทธ์ TOWS Matrix',
+          '- พิกัดสถานภาพองค์กร: IFE = ' + formatDec(res.internalNet, 2) + ', EFE = ' + formatDec(res.externalNet, 2) + ' → ' + res.posture.name,
+          '- กลยุทธ์เชิงรุก (SO): ' + res.tows.so.join(' / '),
+          '- กลยุทธ์เชิงแก้ไข (WO): ' + res.tows.wo.join(' / '),
+          '- กลยุทธ์เชิงป้องกัน (ST): ' + res.tows.st.join(' / '),
+          '- กลยุทธ์เชิงตั้งรับ (WT): ' + res.tows.wt.join(' / ')
+        ].join('\n');
+
+        const ch3Dir = [
+          'บทที่ 3 ทิศทาง ตัวตน และแผนที่กลยุทธ์ของสถานศึกษา (ระยะ ' + d.horizon + ' ปี)',
+          '- ปรัชญา/คำขวัญ: ' + (d.philosophy || 'ตามปณิธานการก่อตั้งสถานศึกษา'),
+          '- เอกลักษณ์สถานศึกษา: ' + (res.hasUniqueness ? d.schoolUniqueness : 'เสนอให้คณะทำงานรับรองจากจุดแข็งอันดับ 1 (' + truncateText(res.sList[0].text, 55) + ')'),
+          '- อัตลักษณ์ผู้เรียน: ' + (res.hasIdentity ? d.studentIdentity : 'มุ่งเน้นสมรรถนะสำคัญและคุณลักษณะอันพึงประสงค์ตามหลักสูตร'),
+          '- ค่านิยมร่วม (Core Values): ' + res.coreValuesFinal,
+          '- วิสัยทัศน์ (Vision): ' + res.vision,
+          '- พันธกิจ (Mission):\n' + res.missions.map(function (m, i) { return '  ' + (i + 1) + '. ' + m; }).join('\n'),
+          '- เป้าประสงค์ (Goals):\n' + res.goals.map(function (g, i) { return '  ' + (i + 1) + '. ' + g; }).join('\n'),
+          '- แผนที่กลยุทธ์ BSC 4 มิติ เชื่อมมาตรฐาน สมศ.:\n' +
+            res.bscStrategies.map(function (s) { return '  • ' + s.title + ' [' + s.onesqa + ']'; }).join('\n')
+        ].join('\n');
+
+        const ch4Rbm = [
+          'บทที่ 4 ห่วงโซ่ผลลัพธ์ (RBM) ตัวชี้วัดคู่ขนาน (KPI & OKRs) และแผนงบประมาณ',
+          '[ห่วงโซ่ผลลัพธ์ RBM และการจัดสรรงบประมาณ]',
+          res.bscStrategies.map(function (s) {
+            return '  ' + s.title + ' (งบประมาณ ' + formatMoney(s.budget) + ' บาท | ' + s.pct + '%)\n' +
+              '    กิจกรรมหลัก: ' + s.rbmActivity + '\n' +
+              '    ผลผลิต (Output): ' + s.rbmOutput + '\n' +
+              '    ผลลัพธ์ที่ผู้เรียน (Outcome): ' + s.rbmOutcome;
+          }).join('\n'),
+          '[ตัวชี้วัดหลัก KPI รายปี]',
+          res.kpis.map(function (k) {
+            return '  ' + k.code + ': ' + k.metric + ' | เส้นฐาน: ' + k.baseline + ' -> ปีที่ 1: ' + k.y1 + ', ปีที่ 2: ' + k.y2 + ', ปลายแผน: ' + k.y3;
+          }).join('\n'),
+          '[ค่าเป้าหมายเร่งด่วน OKRs รายภาคเรียน]',
+          res.okrs.map(function (o) {
+            return '  ' + o.objective + '\n' + o.krs.map(function (kr) { return '    - ' + kr; }).join('\n');
+          }).join('\n')
+        ].join('\n');
+
+        const ch5Pdca = [
+          'บทที่ 5 กลไกการขับเคลื่อน กำกับติดตาม และประเมินผล (วงจร PDCA)',
+          '1. รูปแบบการบริหารตามขนาดองค์กร (' + res.sizeInfo.tier + '): ' + res.sizeInfo.approach,
+          '2. การคัดกรองโครงการก่อนอนุมัติงบ: โครงการย่อยที่ไม่เชื่อมโยงกับยุทธศาสตร์หรือ OKRs หลัก ให้ยุบรวมเข้าสู่งานประจำเพื่อลดภาระครู',
+          '3. วงรอบติดตามผลทุกสิ้นภาคเรียน: ทบทวนผลลัพธ์ OKRs รายภาคเรียนเพื่อปรับกิจกรรมหรือเกลี่ยงบประมาณได้ทันท่วงที',
+          '4. การเชื่อมรายงาน SAR อัตโนมัติ: ใช้ผลสัมฤทธิ์ตาม KPI ทั้ง 4 ด้านสรุปเข้าสู่รายงานการประเมินตนเองของสถานศึกษาโดยตรง'
+        ].join('\n');
+
+        return {
+          ch1: ch1,
+          ch2Swot: ch2Swot,
+          ch2Tows: ch2Tows,
+          ch3Dir: ch3Dir,
+          ch4Rbm: ch4Rbm,
+          ch5Pdca: ch5Pdca,
+          full: [
+            'เอกสารสรุปโครงสร้างและเนื้อหาแผนพัฒนาคุณภาพการศึกษา (ระยะ ' + d.horizon + ' ปี)',
+            'สถานศึกษา: ' + d.schoolName + ' (' + d.schoolLevel + ')',
+            '============================================================',
+            ch1, '', ch2Swot, '', ch2Tows, '', ch3Dir, '', ch4Rbm, '', ch5Pdca
+          ].join('\n')
+        };
+      }
+
+      function copyTextWithInlineFeedback(text, btnEl, defaultHtml) {
+        function markCopied() {
+          btnEl.textContent = 'คัดลอกแล้ว ✓';
+          btnEl.classList.add('btn-copied');
+          setTimeout(function () {
+            btnEl.innerHTML = defaultHtml;
+            btnEl.classList.remove('btn-copied');
+          }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      function renderFactorRowsHtml(list) {
+        return list.map(function (f) {
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(f.code) + '</strong></td>' +
+            '<td>' + escapeHtml(f.text) + '</td>' +
+            '<td>' + escapeHtml(f.tag) + '</td>' +
+            '<td class="num-col">' + formatDec(f.weight, 2) + '</td>' +
+            '<td class="num-col">' + formatDec(f.rating, 1) + '</td>' +
+            '<td class="num-col"><strong>' + formatDec(f.weightedScore, 2) + '</strong></td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      function renderStrategicSummary(res) {
+        document.getElementById('summaryEmptyState').style.display = 'none';
+        document.getElementById('summaryContent').style.display = 'block';
+        document.getElementById('pdfSandboxNotice').classList.remove('visible');
+
+        const d = res.data;
+        document.getElementById('sumDocHeaderTitle').textContent =
+          'เอกสารสรุปแผนกลยุทธ์สถานศึกษา: ' + d.schoolName + ' (ระยะ ' + d.horizon + ' ปี)';
+
+        // Populate Print-Only Cover Header
+        document.getElementById('printCoverTitle').textContent =
+          'สรุปผลวิเคราะห์และสังเคราะห์แผนพัฒนาคุณภาพการศึกษา (ระยะ ' + d.horizon + ' ปี) — ' + d.schoolName;
+        document.getElementById('printCoverMeta').textContent =
+          'ระดับการศึกษา: ' + d.schoolLevel + ' (' + res.sizeInfo.tier + ') · นักเรียน ' + formatMoney(d.studentCount) + ' คน · ครู ' + formatMoney(d.teacherCount) + ' คน · งบพัฒนาสุทธิ ' + formatMoney(d.netActionBudget) + ' บาท/ปี';
+
+        // Populate Executive KPI Strip
+        document.getElementById('executiveKpiStrip').innerHTML = [
+          '<div class="kpi-tile">' +
+            '<div class="kpi-tile-label">ขนาดและสัดส่วนดูแลผู้เรียน</div>' +
+            '<div class="kpi-tile-value">' + formatDec(res.stRatio, 1) + ' : 1</div>' +
+            '<div class="kpi-tile-sub">' + escapeHtml(res.sizeInfo.tier) + ' (' + formatMoney(d.studentCount) + ' คน / ครู ' + formatMoney(d.teacherCount) + ' คน)</div>' +
+          '</div>',
+          '<div class="kpi-tile">' +
+            '<div class="kpi-tile-label">เส้นฐานผลสัมฤทธิ์ → เป้าหมาย</div>' +
+            '<div class="kpi-tile-value">' + formatDec(d.scoreY3, 2) + '% → ' + escapeHtml(res.kpis[0].y3) + '</div>' +
+            '<div class="kpi-tile-sub">กรอบแผนพัฒนาคุณภาพระยะ ' + d.horizon + ' ปี</div>' +
+          '</div>',
+          '<div class="kpi-tile">' +
+            '<div class="kpi-tile-label">พิกัดสถานภาพ IFE / EFE</div>' +
+            '<div class="kpi-tile-value">' + formatDec(res.internalNet, 2) + ' / ' + formatDec(res.externalNet, 2) + '</div>' +
+            '<div class="kpi-tile-sub">' + escapeHtml(res.posture.code + ' — ' + res.posture.name.split('(')[0].trim()) + '</div>' +
+          '</div>',
+          '<div class="kpi-tile">' +
+            '<div class="kpi-tile-label">วงเงินงบพัฒนาโครงการสุทธิ</div>' +
+            '<div class="kpi-tile-value">' + formatMoney(d.netActionBudget) + ' บาท</div>' +
+            '<div class="kpi-tile-sub">จัดสรรมุ่งเน้นผลงานครบ 4 ยุทธศาสตร์</div>' +
+          '</div>'
+        ].join('');
+
+        const copyTexts = buildPlainTextForCopy(res);
+        const copyFullBtn = document.getElementById('copyFullPlanBtn');
+        const defaultCopyFullHtml = copyFullBtn.innerHTML;
+        copyFullBtn.onclick = function () {
+          copyTextWithInlineFeedback(copyTexts.full, copyFullBtn, defaultCopyFullHtml);
+        };
+
+        // Download PDF Handler (Standard A4 Vector Print-to-PDF + Sandbox Detection)
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        downloadPdfBtn.onclick = function () {
+          const prevTitle = document.title;
+          document.title = 'สรุปแผนกลยุทธ์_' + d.schoolName;
+
+          let isSandboxed = false;
+          try {
+            isSandboxed = window.self !== window.top;
+          } catch (_e) {
+            isSandboxed = true;
+          }
+
+          try {
+            window.print();
+          } catch (_err) {
+            isSandboxed = true;
+          }
+
+          if (isSandboxed) {
+            document.getElementById('pdfSandboxNotice').classList.add('visible');
+          }
+
+          setTimeout(function () {
+            document.title = prevTitle;
+          }, 1200);
+        };
+
+        const container = document.getElementById('summarySectionsContainer');
+        container.innerHTML = [
+          // Chapter 1
+          '<article class="card">' +
+            '<div class="section-header">' +
+              '<div>' +
+                '<span class="section-num-tag">บทที่ 1 ของเล่มแผนกลยุทธ์</span>' +
+                '<h3 class="section-title">ข้อมูลบริบทสถานศึกษาและตัวเลขเส้นฐาน (Evidence &amp; Baseline Audit)</h3>' +
+              '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm copy-sec-btn" data-copy-key="ch1">คัดลอกบทที่ 1</button>' +
+            '</div>' +
+            '<div class="why-box"><strong>ความสำคัญต่อเอกสารแผนกลยุทธ์:</strong> ยืนยันว่าแผนพัฒนาคุณภาพฉบับนี้ตั้งอยู่บนข้อมูลจริงของสถานศึกษา มีตัวเลขเส้นฐาน (Baseline) ชัดเจนสำหรับวัดผลความก้าวหน้ารายปี</div>' +
+            '<div class="table-wrap" style="margin-bottom:0;">' +
+              '<table>' +
+                '<thead><tr><th>รายการข้อมูลพื้นฐาน</th><th>ข้อมูลสารสนเทศของสถานศึกษา</th><th>นัยสำคัญต่อการวางแผน</th></tr></thead>' +
+                '<tbody>' +
+                  '<tr><td><strong>ขนาดและบริบทสถานศึกษา</strong></td><td>' + escapeHtml(d.schoolName) + ' (' + escapeHtml(d.schoolLevel) + ' · ' + escapeHtml(res.sizeInfo.tier) + ') นักเรียน ' + formatMoney(d.studentCount) + ' คน · ครู ' + formatMoney(d.teacherCount) + ' คน (สัดส่วน ' + formatDec(res.stRatio, 1) + ' : 1)</td><td>' + escapeHtml(res.sizeInfo.approach) + '</td></tr>' +
+                  '<tr><td><strong>เส้นฐานผลสัมฤทธิ์ผู้เรียน</strong></td><td>คะแนนเฉลี่ยปีล่าสุดร้อยละ <strong>' + formatDec(d.scoreY3, 2) + '</strong> (' + escapeHtml(res.trendDirection) + ')' +
+                    (d.literacyRate !== null ? ' · อ่านออกเขียนได้ ' + formatDec(d.literacyRate, 1) + '%' : '') +
+                    (d.attendanceRate !== null ? ' · อัตรามาเรียน ' + formatDec(d.attendanceRate, 1) + '%' : '') +
+                  '</td><td>ใช้เป็นค่าตั้งต้น (Baseline) ในการคำนวณเป้าหมาย KPI และ OKRs</td></tr>' +
+                  '<tr><td><strong>กรอบงบประมาณพัฒนาสุทธิ</strong></td><td>วงเงินพัฒนาโครงการต่อปี <strong>' + formatMoney(d.netActionBudget) + ' บาท</strong>' +
+                    (d.totalBudget !== null ? ' (จากรายรับรวม ' + formatMoney(d.totalBudget) + ' บาท)' : '') +
+                    (d.projectCount !== null ? ' · โครงการปีที่ผ่านมา ' + formatMoney(d.projectCount) + ' โครงการ' : '') +
+                  '</td><td>กำหนดเพดานงบประมาณแผนปฏิบัติการตามหลัก Performance-Based Budgeting</td></tr>' +
+                  '<tr><td><strong>ผลประเมินคุณภาพและนโยบาย</strong></td><td>' + escapeHtml(d.qaPolicyDetails || 'เชื่อมโยงตามกรอบมาตรฐานการศึกษาของสถานศึกษาและ 3 มาตรฐานหลัก สมศ.') + '</td><td>ผูกแผนกลยุทธ์เข้ากับรายงานการประเมินตนเอง (SAR) ในระบบเดียว</td></tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</article>',
+
+          // Chapter 2 Part 1: Weighted SWOT
+          '<article class="card">' +
+            '<div class="section-header">' +
+              '<div>' +
+                '<span class="section-num-tag">บทที่ 2 ของเล่มแผนกลยุทธ์ (ส่วนที่ 2.1)</span>' +
+                '<h3 class="section-title">การวิเคราะห์สภาพแวดล้อมถ่วงน้ำหนัก (PRIMO-F &amp; STEP SWOT)</h3>' +
+              '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm copy-sec-btn" data-copy-key="ch2Swot">คัดลอกตาราง SWOT</button>' +
+            '</div>' +
+            '<div class="why-box"><strong>ความสำคัญต่อเอกสารแผนกลยุทธ์:</strong> แสดงกระบวนการสกัดปัจจัยภายใน (PRIMO-F) และภายนอก (STEP) พร้อมการถ่วงน้ำหนักคะแนน เพื่อคัดเลือกเฉพาะประเด็นท้าทายสำคัญสูงสุดมาตั้งเป็นกลยุทธ์</div>' +
+            '<div class="swot-grid">' +
+              '<div class="quad-box quad-s"><h4 class="quad-title">จุดแข็ง (Strengths) · คะแนนรวม ' + formatDec(res.sScore, 2) + '</h4><ul class="quad-list">' +
+                res.sList.map(function (x) { return '<li><strong>' + x.code + ':</strong> ' + escapeHtml(x.text) + '</li>'; }).join('') +
+              '</ul></div>' +
+              '<div class="quad-box quad-w"><h4 class="quad-title">จุดอ่อน (Weaknesses) · คะแนนรวม ' + formatDec(res.wScore, 2) + '</h4><ul class="quad-list">' +
+                res.wList.map(function (x) { return '<li><strong>' + x.code + ':</strong> ' + escapeHtml(x.text) + '</li>'; }).join('') +
+              '</ul></div>' +
+              '<div class="quad-box quad-o"><h4 class="quad-title">โอกาส (Opportunities) · คะแนนรวม ' + formatDec(res.oScore, 2) + '</h4><ul class="quad-list">' +
+                res.oList.map(function (x) { return '<li><strong>' + x.code + ':</strong> ' + escapeHtml(x.text) + '</li>'; }).join('') +
+              '</ul></div>' +
+              '<div class="quad-box quad-t"><h4 class="quad-title">อุปสรรค (Threats) · คะแนนรวม ' + formatDec(res.tScore, 2) + '</h4><ul class="quad-list">' +
+                res.tList.map(function (x) { return '<li><strong>' + x.code + ':</strong> ' + escapeHtml(x.text) + '</li>'; }).join('') +
+              '</ul></div>' +
+            '</div>' +
+            '<div class="table-wrap" style="margin-bottom:0;">' +
+              '<table>' +
+                '<thead><tr><th>รหัส</th><th>ปัจจัยเชิงกลยุทธ์</th><th>มิติวิเคราะห์</th><th class="num-col">น้ำหนัก</th><th class="num-col">ค่าคะแนน</th><th class="num-col">คะแนนถ่วงน้ำหนัก</th></tr></thead>' +
+                '<tbody>' +
+                  renderFactorRowsHtml(res.sList) +
+                  renderFactorRowsHtml(res.wList) +
+                  renderFactorRowsHtml(res.oList) +
+                  renderFactorRowsHtml(res.tList) +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</article>',
+
+          // Chapter 2 Part 2: IFE/EFE & TOWS Matrix
+          '<article class="card">' +
+            '<div class="section-header">' +
+              '<div>' +
+                '<span class="section-num-tag">บทที่ 2 ของเล่มแผนกลยุทธ์ (ส่วนที่ 2.2)</span>' +
+                '<h3 class="section-title">กราฟตำแหน่งเชิงกลยุทธ์ (IFE/EFE) และการจับคู่ทางเลือกกลยุทธ์ TOWS Matrix</h3>' +
+              '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm copy-sec-btn" data-copy-key="ch2Tows">คัดลอก TOWS Matrix</button>' +
+            '</div>' +
+            '<div class="why-box"><strong>ความสำคัญต่อเอกสารแผนกลยุทธ์:</strong> เชื่อมผลการวิเคราะห์ SWOT สู่การกำหนดยุทธศาสตร์อย่างมีตรรกะ สามารถตรวจสอบย้อนกลับได้ว่าแต่ละกลยุทธ์เกิดจากการจับคู่ปัจจัยข้อใด</div>' +
+            '<div class="positioning-layout">' +
+              '<div>' + renderPositioningSvg(res.internalNet, res.externalNet) + '</div>' +
+              '<div class="direction-card">' +
+                '<h4>สรุปสถานภาพเชิงกลยุทธ์ของสถานศึกษา</h4>' +
+                '<p style="font-weight:700; font-size:16px; color:var(--ink); margin-bottom:6px;">' + escapeHtml(res.posture.name) + '</p>' +
+                '<p style="margin-bottom:8px;">พิกัดปัจจัยภายในสุทธิ (IFE) = <strong>' + formatDec(res.internalNet, 2) + '</strong> · พิกัดปัจจัยภายนอกสุทธิ (EFE) = <strong>' + formatDec(res.externalNet, 2) + '</strong> (ค่ากึ่งกลาง 3.00 จากเต็ม 5.00)</p>' +
+                '<p>' + escapeHtml(res.posture.desc) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="tows-grid" style="margin-bottom:0;">' +
+              '<div class="quad-box quad-s"><h4 class="quad-title">กลยุทธ์เชิงรุก (SO: จุดแข็ง × โอกาส)</h4><ul class="quad-list">' +
+                res.tows.so.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') +
+              '</ul></div>' +
+              '<div class="quad-box quad-o"><h4 class="quad-title">กลยุทธ์เชิงแก้ไข (WO: แก้จุดอ่อนด้วยโอกาส)</h4><ul class="quad-list">' +
+                res.tows.wo.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') +
+              '</ul></div>' +
+              '<div class="quad-box quad-w"><h4 class="quad-title">กลยุทธ์เชิงป้องกัน (ST: ใช้จุดแข็งรับมืออุปสรรค)</h4><ul class="quad-list">' +
+                res.tows.st.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') +
+              '</ul></div>' +
+              '<div class="quad-box quad-t"><h4 class="quad-title">กลยุทธ์เชิงตั้งรับ (WT: ลดจุดอ่อนและป้องกันความเสี่ยง)</h4><ul class="quad-list">' +
+                res.tows.wt.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') +
+              '</ul></div>' +
+            '</div>' +
+          '</article>',
+
+          // Chapter 3: Direction, Identity & BSC
+          '<article class="card">' +
+            '<div class="section-header">' +
+              '<div>' +
+                '<span class="section-num-tag">บทที่ 3 ของเล่มแผนกลยุทธ์</span>' +
+                '<h3 class="section-title">ทิศทางสถานศึกษา ตัวตนองค์กร และแผนที่กลยุทธ์ Balanced Scorecard (4 มิติ)</h3>' +
+              '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm copy-sec-btn" data-copy-key="ch3Dir">คัดลอกบทที่ 3</button>' +
+            '</div>' +
+            '<div class="why-box"><strong>ความสำคัญต่อเอกสารแผนกลยุทธ์:</strong> ร้อยเรียงเอกลักษณ์ อัตลักษณ์ วิสัยทัศน์ พันธกิจ และเป้าประสงค์ (Goals) เข้าสู่แผนที่กลยุทธ์ 4 มิติที่สอดคล้องกับมาตรฐาน สมศ.</div>' +
+            '<div class="vision-banner">' +
+              '<h4>วิสัยทัศน์ของสถานศึกษา (Vision ระยะ ' + d.horizon + ' ปี)</h4>' +
+              '<p>' + escapeHtml(res.vision) + '</p>' +
+            '</div>' +
+            '<div class="identity-grid">' +
+              '<div class="direction-card"><h4>ปรัชญา / คำขวัญ</h4><p>' + escapeHtml(d.philosophy || 'ระบุตามปณิธานการก่อตั้งของสถานศึกษา') + '</p></div>' +
+              '<div class="direction-card"><h4>ค่านิยมร่วมขององค์กร (Core Values)</h4><p>' + escapeHtml(res.coreValuesFinal) + '</p></div>' +
+              '<div class="direction-card"><h4>เอกลักษณ์ของสถานศึกษา</h4><p>' + escapeHtml(res.hasUniqueness ? d.schoolUniqueness : 'ยังไม่ได้ระบุ — แนะนำให้คณะทำงานพิจารณากำหนดจากจุดแข็งอันดับ 1 (' + truncateText(res.sList[0].text, 60) + ')') + '</p></div>' +
+              '<div class="direction-card"><h4>อัตลักษณ์ของผู้เรียน</h4><p>' + escapeHtml(res.hasIdentity ? d.studentIdentity : 'ยังไม่ได้ระบุแยกเฉพาะ — ใช้กรอบสมรรถนะสำคัญและคุณลักษณะอันพึงประสงค์ตามหลักสูตร') + '</p></div>' +
+            '</div>' +
+            '<div class="identity-grid">' +
+              '<div class="direction-card">' +
+                '<h4>พันธกิจ (Mission)</h4>' +
+                '<ol style="margin:0; padding-left:18px; font-size:13.8px;">' +
+                  res.missions.map(function (m) { return '<li style="margin-bottom:6px;">' + escapeHtml(m) + '</li>'; }).join('') +
+                '</ol>' +
+              '</div>' +
+              '<div class="direction-card">' +
+                '<h4>เป้าประสงค์ (Goals)</h4>' +
+                '<ol style="margin:0; padding-left:18px; font-size:13.8px;">' +
+                  res.goals.map(function (g) { return '<li style="margin-bottom:6px;">' + escapeHtml(g) + '</li>'; }).join('') +
+                '</ol>' +
+              '</div>' +
+            '</div>' +
+            '<div class="table-wrap" style="margin-bottom:0;">' +
+              '<table>' +
+                '<thead><tr><th>มิติแผนที่กลยุทธ์ (BSC 4 Perspectives)</th><th>ประเด็นยุทธศาสตร์หลัก</th><th>ความเชื่อมโยงเกณฑ์ สมศ.</th></tr></thead>' +
+                '<tbody>' +
+                  res.bscStrategies.map(function (s) {
+                    return '<tr><td><strong>' + escapeHtml(s.perspective) + '</strong></td><td>' + escapeHtml(s.title) + '</td><td>' + escapeHtml(s.onesqa) + '</td></tr>';
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</article>',
+
+          // Chapter 4: RBM, KPIs, OKRs & Budget
+          '<article class="card">' +
+            '<div class="section-header">' +
+              '<div>' +
+                '<span class="section-num-tag">บทที่ 4 ของเล่มแผนกลยุทธ์</span>' +
+                '<h3 class="section-title">ห่วงโซ่ผลลัพธ์ (RBM) ตัวชี้วัดคู่ขนาน (KPI &amp; OKRs) และกรอบงบประมาณ</h3>' +
+              '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm copy-sec-btn" data-copy-key="ch4Rbm">คัดลอกบทที่ 4</button>' +
+            '</div>' +
+            '<div class="why-box"><strong>ความสำคัญต่อเอกสารแผนกลยุทธ์:</strong> กำกับให้ทุกโครงการวัดผลถึงผลลัพธ์ที่เกิดกับตัวผู้เรียนจริง (Outcome) พร้อมแยกตัวชี้วัดรักษามาตรฐานรายปี (KPI) คู่กับค่าเป้าหมายเร่งด่วนรายภาคเรียน (OKRs)</div>' +
+            '<h4 style="margin:0 0 10px; font-size:15px; color:var(--ink);">4.1 ห่วงโซ่ผลลัพธ์มุ่งผลสัมฤทธิ์ (RBM) และการจัดสรรงบพัฒนาตามน้ำหนักปัญหา</h4>' +
+            '<div class="table-wrap">' +
+              '<table>' +
+                '<thead><tr><th>ยุทธศาสตร์</th><th>กิจกรรมหลัก → ผลผลิต (Output)</th><th>ผลลัพธ์ที่เกิดกับผู้เรียนจริง (Outcome)</th><th class="num-col">งบประมาณ (บาท)</th></tr></thead>' +
+                '<tbody>' +
+                  res.bscStrategies.map(function (s) {
+                    return '<tr>' +
+                      '<td><strong>' + escapeHtml(s.title) + '</strong></td>' +
+                      '<td><strong>กิจกรรม:</strong> ' + escapeHtml(s.rbmActivity) + '<br><strong>ผลผลิต:</strong> ' + escapeHtml(s.rbmOutput) + '</td>' +
+                      '<td>' + escapeHtml(s.rbmOutcome) + '</td>' +
+                      '<td class="num-col"><strong>' + formatMoney(s.budget) + '</strong><br><span style="font-size:12px; color:var(--muted);">(' + s.pct + '%)</span></td>' +
+                    '</tr>';
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+
+            '<h4 style="margin:18px 0 10px; font-size:15px; color:var(--ink);">4.2 ตัวชี้วัดความสำเร็จหลักรายปี (KPI พื้นฐาน)</h4>' +
+            '<div class="table-wrap">' +
+              '<table>' +
+                '<thead><tr><th>รหัส</th><th>ตัวชี้วัดความสำเร็จ (KPI)</th><th class="num-col">เส้นฐาน</th><th class="num-col">ปีที่ 1</th><th class="num-col">ปีที่ 2</th><th class="num-col">ปลายแผน</th></tr></thead>' +
+                '<tbody>' +
+                  res.kpis.map(function (k) {
+                    return '<tr>' +
+                      '<td><strong>' + escapeHtml(k.code) + '</strong></td>' +
+                      '<td>' + escapeHtml(k.metric) + '<br><span style="font-size:12px; color:var(--muted);">' + escapeHtml(k.link) + '</span></td>' +
+                      '<td class="num-col">' + escapeHtml(k.baseline) + '</td>' +
+                      '<td class="num-col">' + escapeHtml(k.y1) + '</td>' +
+                      '<td class="num-col">' + escapeHtml(k.y2) + '</td>' +
+                      '<td class="num-col"><strong>' + escapeHtml(k.y3) + '</strong></td>' +
+                    '</tr>';
+                  }).join('') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+
+            '<h4 style="margin:18px 0 10px; font-size:15px; color:var(--ink);">4.3 ค่าเป้าหมายเร่งด่วนรายภาคเรียน (OKRs: Objectives &amp; Key Results)</h4>' +
+            '<div class="form-grid">' +
+              res.okrs.map(function (o) {
+                return '<div class="direction-card">' +
+                  '<h4>' + escapeHtml(o.objective) + '</h4>' +
+                  '<ul style="margin:0; padding-left:18px; font-size:13.8px;">' +
+                    o.krs.map(function (kr) { return '<li style="margin-bottom:4px;">' + escapeHtml(kr) + '</li>'; }).join('') +
+                  '</ul>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</article>',
+
+          // Chapter 5: PDCA
+          '<article class="card">' +
+            '<div class="section-header">' +
+              '<div>' +
+                '<span class="section-num-tag">บทที่ 5 ของเล่มแผนกลยุทธ์</span>' +
+                '<h3 class="section-title">กลไกการขับเคลื่อน การกำกับติดตาม และการประเมินผล (วงจร PDCA)</h3>' +
+              '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm copy-sec-btn" data-copy-key="ch5Pdca">คัดลอกบทที่ 5</button>' +
+            '</div>' +
+            '<div class="why-box"><strong>ความสำคัญต่อเอกสารแผนกลยุทธ์:</strong> ป้องกันปัญหาแผนเก็บเข้าแฟ้ม ด้วยการกำหนดวงรอบทบทวนผลทุกสิ้นภาคเรียน เปิดช่องให้ปรับกิจกรรมหรือเกลี่ยงบประมาณได้ทันการณ์ และส่งข้อมูลเข้าสู่รายงาน SAR โดยตรง</div>' +
+            '<div class="identity-grid" style="margin-bottom:0;">' +
+              '<div class="direction-card"><h4>P — Plan (กลั่นกรองโครงการตามเกณฑ์ผลกระทบ)</h4><p>คัดกรองโครงการในแผนปฏิบัติการภายใต้งบ ' + formatMoney(d.netActionBudget) + ' บาท/ปี หากโครงการย่อยใดไม่ผูกกับ KPI หรือ OKRs หลัก ให้ยุบรวมเข้าสู่งานประจำตามบริบท' + escapeHtml(res.sizeInfo.tier) + '</p></div>' +
+              '<div class="direction-card"><h4>D — Do (กระจายเป้าหมายลงสู่ชั้นเรียน)</h4><p>แปลงค่าเป้าหมาย OKRs สู่กลุ่มสาระการเรียนรู้และฝ่ายงาน ขับเคลื่อนผ่านวงจร PLC และการนิเทศกัลยาณมิตรโดยเน้นผลที่เกิดกับผู้เรียน</p></div>' +
+              '<div class="direction-card"><h4>C — Check (ติดตามความก้าวหน้าทุกสิ้นภาคเรียน)</h4><p>จัดประชุมทบทวนผลตัวชี้วัด OKRs และการใช้จ่ายงบประมาณทุกสิ้นภาคเรียน เพื่อวินิจฉัยจุดติดขัดก่อนสิ้นปีการศึกษา</p></div>' +
+              '<div class="direction-card"><h4>A — Act (ปรับแผนยืดหยุ่นและเชื่อมรายงาน SAR)</h4><p>ปรับวิธีการดำเนินงานหรือเกลี่ยงบประมาณสู่กิจกรรมที่สร้างผลลัพธ์สูง และรวบรวมผลการบรรลุ KPI เข้าสู่รายงานประเมินตนเอง (SAR) ชุดเดียว</p></div>' +
+            '</div>' +
+          '</article>'
+        ].join('');
+
+        container.querySelectorAll('.copy-sec-btn').forEach(function (btn) {
+          const defaultHtml = btn.innerHTML;
+          const key = btn.getAttribute('data-copy-key');
+          btn.addEventListener('click', function () {
+            copyTextWithInlineFeedback(copyTexts[key] || '', btn, defaultHtml);
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, '&#39;');
+      }
+
+      // Initialize status bar on load
+      updateSidebarAndTopbarStatus();
+    })();
+  </script>
+</body>
+</html>
